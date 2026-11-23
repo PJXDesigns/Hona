@@ -135,7 +135,7 @@
     </ul>
 
     <h3>2.2 Health, fitness, and biometric data</h3>
-    <p>The core function of Hona is to compute your daily readiness, training load, and recovery trends. To do this we process health and fitness data, which may include:</p>
+    <p>The core function of Hona is to compute your daily Recovery score, training load, and recovery trends. To do this we process health and fitness data, which may include:</p>
     <ul>
       <li><strong>Apple Health (HealthKit):</strong> heart rate variability, resting heart rate, sleep, workouts, and body metrics that you authorize Hona to read. With your permission, Hona also writes workouts and nutrition you log in-app back to Apple Health.</li>
       <li><strong>Connected wearables and services that you choose to link</strong> via their own secure sign-in:
@@ -147,7 +147,7 @@
         </ul>
       </li>
       <li><strong>Manually entered data:</strong> workouts, nutrition and food logs, body weight, training notes, race and goal information.</li>
-      <li><strong>Derived metrics that Hona calculates:</strong> for example your Hona readiness score, training load (fitness/fatigue/form), and macronutrient targets.</li>
+      <li><strong>Derived metrics that Hona calculates:</strong> for example your Recovery score, training load (fitness/fatigue/form), and macronutrient targets.</li>
     </ul>
     <p>Health and biometric data is sensitive personal information, and we treat it accordingly (see Sections 4–6).</p>
 
@@ -160,13 +160,18 @@
     </ul>
     <p>You can change or revoke these permissions at any time in the iOS Settings app.</p>
 
-    <h3>2.4 Information we do not collect</h3>
-    <p>Hona does not use third-party advertising networks, and the current build does not include third-party analytics, marketing, or crash-reporting SDKs.</p>
+    <h3>2.4 Usage analytics and error reports</h3>
+    <p>Hona does not use advertising networks or marketing SDKs. To see how the app is used and to find and fix problems, it uses two services:</p>
+    <ul>
+      <li><strong>Google Analytics for Firebase:</strong> which screens you open, your steps through onboarding and the app tour, the workouts you start, send to a watch or complete, AI plan builds, and when a connected source links, syncs, fails or disconnects. These events are tied to your Hona account ID and your plan (free, trial or paid), never your name or email. Google Analytics also collects its standard device details (such as the model and iOS version) and a rough region. A workout from Apple Health or the Apple Watch app is counted with no type, duration or other Health value, and no other event carries anything read from Apple Health. Hona also notes on your account when you last opened the app, your app version, which sources are connected and when each last synced.</li>
+      <li><strong>Sentry:</strong> crash and error reports from the app and from Hona's servers. A report from the app includes the error, your device and app version, your Hona account ID, and a short trail of recent steps in the app made of codes and IDs, never anything you typed. The app also sends performance timings for a sample of sessions. A report from Hona's servers carries only the error and the name of the server function, with emails, tokens and IDs taken out, and never your data or what you sent.</li>
+    </ul>
+    <p>Hona does not use analytics or error reports to advertise to you.</p>
 
     <h2>3. How we use your information</h2>
     <p>We use the information above to:</p>
     <ul>
-      <li>Provide the Service: compute your readiness, training load, recovery trends, and nutrition targets, and display your dashboard.</li>
+      <li>Provide the Service: compute your Recovery score, training load, recovery trends, and nutrition targets, and display your dashboard.</li>
       <li>To mark your planned runs as done, show each run against its plan, and track your weekly mileage, using runs from Garmin and your other connected sources.</li>
       <li>To score your daily Recovery from your sleep, heart rate variability and resting heart rate.</li>
       <li>To send your planned runs to your Garmin Connect calendar and watch, when you ask Hona to.</li>
@@ -222,7 +227,8 @@
       <li><strong>With your linked coach (or athletes):</strong> If you are an athlete linked to a coach, your shared training, recovery, activity, and message data is visible to that coach. If you are a coach, your athletes can exchange messages with you. Linking is initiated by you.</li>
       <li><strong>Service providers (sub-processors) that process data on our behalf:</strong>
         <ul>
-          <li><strong>Google LLC (Firebase Authentication, Cloud Firestore):</strong> account, authentication, and encrypted data hosting.</li>
+          <li><strong>Google LLC (Firebase Authentication, Cloud Firestore, Cloud Functions, Google Analytics for Firebase):</strong> account, authentication, encrypted data hosting, server processing, and usage analytics as described in Section 2.4.</li>
+          <li><strong>Functional Software, Inc. (Sentry):</strong> crash and error reports, as described in Section 2.4.</li>
           <li><strong>Anthropic, PBC (Claude API):</strong> AI insight generation, as described in Section 5.</li>
           <li><strong>Apple (Apple Weather):</strong> weather for the AI coach, as described in Section 5.</li>
         </ul>
@@ -238,6 +244,8 @@
       <thead><tr><th>Who</th><th>What for</th><th>What they receive</th></tr></thead>
       <tbody>
         <tr><td>Google (Firebase, Cloud Firestore, Cloud Functions)</td><td>Hosting, database, sign-in and server processing</td><td>Your account and all data you sync to Hona</td></tr>
+        <tr><td>Google (Google Analytics for Firebase)</td><td>Usage analytics (Section 2.4)</td><td>Screens and app events tied to your Hona account ID, never your name, email or Apple Health values</td></tr>
+        <tr><td>Sentry</td><td>Crash and error reports (Section 2.4)</td><td>Error details, your device and app version, your Hona account ID, and a trail of recent app steps</td></tr>
         <tr><td>Anthropic</td><td>AI features (Section 5), only with your consent</td><td>What Section 5 lists</td></tr>
         <tr><td>Apple (Apple Weather, geocoding)</td><td>Weather for the AI coach (Section 5), only while it is on</td><td>Areas rounded to about 1 km and run times, and the city or ZIP you type for your home area, with no personal data</td></tr>
         <tr><td>Garmin</td><td>Connected source, and receiving your planned runs</td><td>Your planned runs, when you send them</td></tr>
@@ -283,7 +291,7 @@
     <p>If you are in the EEA or UK, our legal bases for processing are your <strong>consent</strong> (for health data and connected services), <strong>performance of a contract</strong> (to provide the Service), and our <strong>legitimate interests</strong> (to secure and improve the Service).</p>
 
     <h2>10. International data transfers</h2>
-    <p>Hona’s cloud infrastructure (Google Firebase) and AI provider (Anthropic) are based in the <strong>United States</strong>, so your data may be processed there. Where required, we rely on appropriate safeguards such as Standard Contractual Clauses for international transfers.</p>
+    <p>Hona’s cloud infrastructure and analytics (Google Firebase), AI provider (Anthropic) and error reporting (Sentry) are based in the <strong>United States</strong>, so your data may be processed there. Where required, we rely on appropriate safeguards such as Standard Contractual Clauses for international transfers.</p>
 
     <h2>11. Children's privacy</h2>
     <p>Hona is not directed to children. You must be at least <strong>16 years old</strong> to create an account or use the Service.</p>

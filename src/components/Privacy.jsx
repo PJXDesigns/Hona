@@ -8,8 +8,8 @@ const claims = [
     body: 'Sensitive health, activity, and message fields are encrypted on your device with AES-256-GCM before they ever reach the cloud.'
   },
   {
-    title: 'No ads, no trackers',
-    body: 'The current build ships no third-party advertising, analytics, or marketing SDKs. Your training is not an audience.'
+    title: 'No ads',
+    body: 'Hona shows no ads and ships no advertising or marketing SDKs. Usage analytics and crash reports help us improve and fix the app, never to advertise to you.'
   },
   {
     title: 'Never sold',
