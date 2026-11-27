@@ -1,4 +1,5 @@
-// Google Analytics 4 for hona.fitness (HONA-292).
+// Google Analytics 4 for hona.fitness (HONA-292). Its own GA4 property
+// (566058132, HONA-324), separate from the app's.
 //
 // One small file, loaded by index.html and by each static legal page, so every
 // page gets the same tag. It sends:
@@ -14,7 +15,7 @@
 // On localhost nothing is sent, unless the URL has ?ga_debug, which also turns
 // on GA4 DebugView for that visit.
 ;(function () {
-  var MEASUREMENT_ID = 'G-VCXNC95KPY'
+  var MEASUREMENT_ID = 'G-6636QVXYZ9'
 
   var host = location.hostname
   var local = host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === ''
