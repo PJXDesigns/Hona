@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <!-- Google Analytics 4 (HONA-292). See /analytics.js. -->
+  <script src="/analytics.js" async></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#F8F7F2" />
   <title>Privacy Policy · Hona</title>
@@ -110,9 +112,10 @@
   <main>
     <span class="eyebrow">Legal</span>
     <h1>Privacy Policy</h1>
-    <p class="effective">Last updated November 22, 2026 · Effective November 14, 2026</p>
+    <!-- HONA-250: Peter sets both dates when he publishes. -->
+    <p class="effective">Last updated [DATE] · Effective [DATE]</p>
 
-    <p>This Privacy Policy explains how Hona (“Hona,” “we,” “us,” or “our”) collects, uses, stores, and shares information when you use the Hona iOS app, its Apple Watch companion, the optional Hona Garmin Connect IQ data field, and related services (together, the “Service”).</p>
+    <p>This Privacy Policy explains how Hona (“Hona,” “we,” “us,” or “our”) collects, uses, stores, and shares information when you use the Hona iOS app, its Apple Watch companion, the optional Hona Garmin Connect IQ data field, the hona.fitness website, and related services (together, the “Service”).</p>
 
     <p>Hona is operated by <strong>Peter Jones Experience Design LLC</strong>. For privacy questions or requests, contact <a href="mailto:peter@hona.fitness">peter@hona.fitness</a>.</p>
 
@@ -132,94 +135,117 @@
       <li>Your <strong>name</strong> (display name) and <strong>email address</strong>.</li>
       <li>Your <strong>role</strong> (athlete or coach).</li>
       <li>Authentication credentials. If you sign up with email and password, your password is handled by Google Firebase Authentication and is never stored by us in plain text. If you sign in with <strong>Apple</strong> or <strong>Google</strong>, we receive a unique account identifier and, where you permit it, your name and email.</li>
+      <li>A Hona <strong>account ID</strong>, a random code that Hona creates to keep your data together. It is not your name or email.</li>
     </ul>
 
     <h3>2.2 Health, fitness, and biometric data</h3>
     <p>The core function of Hona is to compute your daily Recovery score, training load, and recovery trends. To do this we process health and fitness data, which may include:</p>
     <ul>
-      <li><strong>Apple Health (HealthKit):</strong> heart rate variability, resting heart rate, sleep, workouts, and body metrics that you authorize Hona to read. With your permission, Hona also writes workouts and nutrition you log in-app back to Apple Health.</li>
+      <li><strong>Apple Health (HealthKit):</strong> heart rate variability, resting heart rate, sleep, workouts, and body metrics that you authorize Hona to read. With your permission, Hona also writes the nutrition you log in Hona to Apple Health, and the Apple Watch app writes the workouts you record with it. Some of what Hona reads stays on your iPhone and is never uploaded: blood glucose (used for Fuel Lab), body fat, and lean mass.</li>
       <li><strong>Connected wearables and services that you choose to link</strong> via their own secure sign-in:
         <ul>
           <li><strong>Oura:</strong> sleep, heart-rate variability, heart rate, and readiness data.</li>
           <li><strong>Whoop:</strong> recovery, daily cycle, and sleep data.</li>
-          <li><strong>Wahoo:</strong> your workouts recorded on Wahoo devices, including type, duration, distance, and sensor data such as heart rate and power.</li>
-          <li><strong>Garmin:</strong> If you connect your Garmin account, Hona receives from Garmin Connect, with your permission: your runs and other activities (type, start time, duration, distance, pace, heart rate, cadence, elevation and route), and your daily summaries, sleep, heart rate variability and resting heart rate. If you use the Hona data field on a Garmin watch, the watch also sends each run to Hona directly. You choose which kinds of data to share on Garmin's own permission screen, and you can change that in Garmin Connect at any time.</li>
+          <li><strong>Wahoo:</strong> your workouts recorded on Wahoo devices, including type, duration, distance, and sensor data such as heart rate and power. Hona keeps each workout’s FIT file whole, as Wahoo sends it, which includes its GPS track.</li>
+          <li><strong>Garmin:</strong> If you connect your Garmin account, Hona receives your runs and other activities from Garmin Connect, with your permission: type, start time, duration, distance, pace, heart rate, cadence, power, elevation, and the GPS track. Hona does not receive Garmin’s daily summaries, sleep, or heart rate variability. If you use the Hona data field on a Garmin watch, the watch also sends each run to Hona directly, without GPS. You choose what to share on Garmin’s own permission screen, and you can change that in Garmin Connect at any time.</li>
         </ul>
       </li>
-      <li><strong>Manually entered data:</strong> workouts, nutrition and food logs, body weight, training notes, race and goal information.</li>
-      <li><strong>Derived metrics that Hona calculates:</strong> for example your Recovery score, training load (fitness/fatigue/form), and macronutrient targets.</li>
+      <li><strong>FIT files you open in Hona</strong> (for example from the Files app) are read and kept on your iPhone. Hona syncs the run’s summary, not the file.</li>
+      <li><strong>Manually entered data:</strong> workouts, nutrition and food logs, in-run fuel and Fuel Lab tests, body weight, your morning check-in, soreness you log in Body, training notes, and race and goal information.</li>
+      <li><strong>Derived metrics that Hona calculates:</strong> for example your Recovery score, training load (fitness, fatigue, and form), and macronutrient targets.</li>
     </ul>
-    <p>Health and biometric data is sensitive personal information, and we treat it accordingly (see Sections 4–6).</p>
+    <p>Health and biometric data is sensitive personal information, and we treat it accordingly (see Sections 4 to 7).</p>
 
-    <h3>2.3 Device permissions</h3>
+    <h3>2.3 Location</h3>
+    <p>The Hona app never asks for your iPhone’s location. Hona does handle location in these ways:</p>
+    <ul>
+      <li><strong>Run routes:</strong> the GPS tracks of runs from Garmin Connect and Wahoo are stored with your account so Hona can show the route.</li>
+      <li><strong>Weather for the AI coach:</strong> areas rounded to about 1 km, which are not stored (see Section 5).</li>
+      <li><strong>Analytics:</strong> Google Analytics works out a rough region from your IP address (see Sections 2.6 and 2.7).</li>
+    </ul>
+
+    <h3>2.4 Device permissions and notifications</h3>
     <p>With your consent, Hona may access:</p>
     <ul>
-      <li><strong>Calendar:</strong> read-only, to display upcoming training and fueling reminders alongside your day. Calendar events are read on your device only and are never modified or uploaded.</li>
-      <li><strong>Camera:</strong> to scan nutrition barcodes and read nutrition labels so you can log foods.</li>
-      <li><strong>Photo library:</strong> to read a saved photo of a nutrition label you want to log.</li>
+      <li><strong>Camera:</strong> to scan nutrition barcodes and read nutrition labels so you can log foods. The image is read on your iPhone and is not uploaded.</li>
+      <li><strong>Photo library:</strong> to read a saved photo of a nutrition label you want to log. The photo is read on your iPhone and is not uploaded.</li>
+      <li><strong>Notifications:</strong> to tell you when a workout has synced. If you allow notifications, Hona stores your device’s push token with your account, and sends notifications through Google Firebase Cloud Messaging and Apple’s push service.</li>
     </ul>
     <p>You can change or revoke these permissions at any time in the iOS Settings app.</p>
 
-    <h3>2.4 Usage analytics and error reports</h3>
-    <p>Hona does not use advertising networks or marketing SDKs. To see how the app is used and to find and fix problems, it uses two services:</p>
+    <h3>2.5 Purchases</h3>
+    <p>Subscriptions are sold through the App Store, and Apple handles your payment. Hona never sees your card or payment details. Apple tells Hona which plan you bought, the transaction IDs, the purchase and renewal dates, and whether the subscription is active, and Hona stores this with your account so it can turn on the features you paid for. Google Analytics is told your plan (free, trial, or paid), as described in Section 2.6.</p>
+
+    <h3>2.6 Usage analytics and error reports</h3>
+    <p>Hona does not use advertising networks or marketing SDKs. The app does not include Google’s advertising modules and never reads your device’s advertising identifier. To see how the app is used and to find and fix problems, it uses two services:</p>
     <ul>
-      <li><strong>Google Analytics for Firebase:</strong> which screens you open, your steps through onboarding and the app tour, the workouts you start, send to a watch or complete, AI plan builds, and when a connected source links, syncs, fails or disconnects. These events are tied to your Hona account ID and your plan (free, trial or paid), never your name or email. Google Analytics also collects its standard device details (such as the model and iOS version) and a rough region. A workout from Apple Health or the Apple Watch app is counted with no type, duration or other Health value, and no other event carries anything read from Apple Health. Hona also notes on your account when you last opened the app, your app version, which sources are connected and when each last synced.</li>
-      <li><strong>Sentry:</strong> crash and error reports from the app and from Hona's servers. A report from the app includes the error, your device and app version, your Hona account ID, and a short trail of recent steps in the app made of codes and IDs, never anything you typed. The app also sends performance timings for a sample of sessions. A report from Hona's servers carries only the error and the name of the server function, with emails, tokens and IDs taken out, and never your data or what you sent.</li>
+      <li><strong>Google Analytics for Firebase</strong> receives which screens you open, your steps through onboarding and the app tour, the workouts you start, send to a watch, or complete, AI plan builds, and when a connected source links, syncs, fails, or disconnects. These events are tied to your Hona account ID, an app instance ID that Google Analytics creates, and your plan (free, trial, or paid), never your name or email. Google Analytics also collects its standard device details (such as the model and iOS version) and a rough region. A workout from Apple Health or the Apple Watch app is counted with no type, duration, or other Health value, and no event carries anything read from Apple Health.</li>
+      <li><strong>Sentry</strong> receives crash and error reports from the app and from Hona’s servers. A report from the app includes the error, your device and app version, your Hona account ID, and a short trail of recent steps in the app made of codes and IDs, never anything you typed. Web addresses in these reports are cut back to the site and path, without the query. The app also sends performance timings for a sample of sessions. A report from Hona’s servers carries only the error and the name of the server function, with emails, tokens, and IDs taken out, and never your data or what you sent. Hona has set Sentry not to store the IP address a report comes from.</li>
     </ul>
-    <p>Hona does not use analytics or error reports to advertise to you.</p>
+    <p>Hona also notes on your account when you last opened the app, your app version, which sources are connected, and when each last synced.</p>
+    <p><strong>Server logs:</strong> Hona’s servers, run on Google Cloud, keep logs so we can run and fix the Service. A log entry can include your account ID, which function ran, counts, and error codes. It never includes your messages, the AI coach’s replies, or your health data. Logs are deleted automatically after 30 days.</p>
+    <p>Hona does not use analytics, error reports, or logs to advertise to you.</p>
+
+    <h3>2.7 Website analytics</h3>
+    <p>When you visit hona.fitness, we use Google Analytics to count visits and see which pages and links are used: the pages you view, the site or campaign that referred you, your device and browser type, your approximate location (country or city, derived from your IP address, which Google Analytics does not store), and whether you click to join the beta or open our App Store or social pages. Google Analytics sets first-party cookies to recognize a returning browser. Google processes this data for us as a service provider; we don’t send it your name, email address, or anything you type into the site, and we don’t use it for advertising.</p>
+    <p>You can block Google Analytics with your browser’s privacy or cookie settings, or with Google’s opt-out add-on at <a href="https://tools.google.com/dlpage/gaoptout">https://tools.google.com/dlpage/gaoptout</a>.</p>
 
     <h2>3. How we use your information</h2>
     <p>We use the information above to:</p>
     <ul>
       <li>Provide the Service: compute your Recovery score, training load, recovery trends, and nutrition targets, and display your dashboard.</li>
-      <li>To mark your planned runs as done, show each run against its plan, and track your weekly mileage, using runs from Garmin and your other connected sources.</li>
-      <li>To score your daily Recovery from your sleep, heart rate variability and resting heart rate.</li>
-      <li>To send your planned runs to your Garmin Connect calendar and watch, when you ask Hona to.</li>
-      <li>Maintain your account and authenticate you.</li>
+      <li>Mark your planned runs as done, show each run against its plan, and track your weekly mileage, using runs from Garmin and your other connected sources.</li>
+      <li>Score your daily Recovery from your sleep, heart rate variability, and resting heart rate.</li>
+      <li>Send your planned runs to your Garmin Connect calendar and watch, when you ask Hona to.</li>
+      <li>Maintain your account and authenticate you, and provide the plan you subscribe to.</li>
       <li>Enable the coach–athlete relationship: if you link to a coach (or, as a coach, accept an athlete), share the relevant training, recovery, activity, and message data between you.</li>
       <li>Generate AI-assisted insights and coaching suggestions (see Section 5).</li>
-      <li>Communicate with you about the Service, including service-related emails such as password resets.</li>
-      <li>Maintain the security and integrity of the Service and comply with legal obligations.</li>
+      <li>Communicate with you about the Service, including service-related emails such as password resets, and notifications you allow.</li>
+      <li>Maintain the security and integrity of the Service, find and fix problems, and comply with legal obligations.</li>
     </ul>
     <p>We do <strong>not</strong> sell your personal information, and we do not use your health data for advertising.</p>
 
     <h2>4. Where your data is stored and how it is protected</h2>
     <ul>
-      <li><strong>On your device:</strong> Connected-service access tokens (Oura, Whoop) and your personal encryption key are stored in the iOS <strong>Keychain</strong>. Some activity data is cached locally for performance.</li>
-      <li><strong>In the cloud:</strong> Account data and your training/recovery data are stored in <strong>Google Firebase / Cloud Firestore</strong>. Sensitive health, activity, and message fields are <strong>encrypted on your device using AES-256-GCM before they are uploaded</strong>, using a key held in your device Keychain. A copy of that key is stored in your account record so that a coach you have explicitly linked to can decrypt the data you share with them.</li>
+      <li><strong>On your device:</strong> Oura and Whoop access tokens and your personal encryption key are stored in the iOS <strong>Keychain</strong>. Some activity data is cached locally for performance, and FIT files you open in Hona are kept on your iPhone.</li>
+      <li><strong>In the cloud:</strong> Account data and your training and recovery data are stored in <strong>Google Firebase</strong> (Cloud Firestore, and Cloud Storage for run files). Most health, activity, and message fields are <strong>encrypted on your device using AES-256-GCM before they are uploaded</strong>, using a key held in your device Keychain. A copy of that key is stored in your account record. It is used so that a coach you have explicitly linked to can decrypt the data you share with them, and so that Hona’s server can read your coach memory and the daily training summary the app prepares for the AI coach (see Section 5).</li>
+      <li><strong>Stored without Hona’s own encryption:</strong> your date of birth, sex, height, weigh-ins, and goals; conversations you choose to share (Section 5); run files from Garmin Connect and Wahoo, including their GPS tracks; and the title of each conversation in the older coach chat, which is its first 48 characters. If your encryption key isn’t available on your iPhone when Hona saves a run, a message, or in-run fuel, those fields are saved without it rather than lost. Like everything Hona stores, these are protected by Google’s encryption at rest and by the access controls below.</li>
+      <li><strong>Garmin and Wahoo tokens</strong> are held on Hona’s server, where only the server can read them, so it can receive your activities from those services.</li>
       <li><strong>Access controls:</strong> Firestore Security Rules restrict each athlete’s data so it is readable only by that athlete and their linked coach. Coach workout templates are private to the coach. Messages are readable only by the two participants.</li>
     </ul>
     <p>No method of transmission or storage is completely secure, and we cannot guarantee absolute security.</p>
 
     <h2>5. AI-assisted features (AI transparency statement)</h2>
-    <p>Some Hona features use artificial intelligence: building a training plan, the coach you can ask questions, and short daily notes about your training and recovery. These features use Claude models from Anthropic, PBC, through Anthropic's commercial API.</p>
+    <p>Some Hona features use artificial intelligence: building a training plan, the coach you can ask questions, and short daily notes about your training and recovery. These features use Claude models from Anthropic, PBC, through Anthropic’s commercial API.</p>
     <h3>Your consent</h3>
     <p>Hona asks for your permission before any of your data is sent to these features. You can turn them off at any time in Profile, AI coach. While they are off, none of your data is sent to Anthropic, and the rest of Hona keeps working.</p>
     <h3>What is sent</h3>
     <p>When you use an AI feature, Hona sends only what that feature needs to answer you:</p>
     <ul>
       <li>your message to the coach, and the earlier messages in that conversation;</li>
-      <li>your training plan, and a summary of your recent runs (date, distance, time, pace and heart rate), including runs from Garmin and your other connected sources;</li>
-      <li>your recent Recovery, sleep, heart rate variability and resting heart rate;</li>
+      <li>notes you type when you build a plan with AI, such as an injury to work around;</li>
+      <li>your training plan, and a summary of your recent runs (date, distance, time, pace, and heart rate), including runs from Garmin and your other connected sources;</li>
+      <li>your recent Recovery, sleep, heart rate variability, and resting heart rate;</li>
       <li>how you said you feel in your morning check-in, and any reasons you chose, sent as words;</li>
-      <li>soreness you have logged in Body (where, how much and since when), only if you turn this on in Profile, where it is off by default. Your notes are never sent;</li>
+      <li>soreness you have logged in Body (where, how much, and since when), only if you turn this on in Profile, where it is off by default. Your notes are never sent;</li>
       <li>meals and fuel you have logged, and your daily nutrition targets;</li>
-      <li>your age, sex, height, weight and threshold pace;</li>
-      <li>coach memory: short notes the coach keeps between chats about your training (rules, preferences, routine, recent decisions and open questions). They are encrypted, stored only for you, and never include health details. Decisions and open questions expire after 14 days.</li>
+      <li>your age, sex, height, weight, and threshold pace;</li>
+      <li>the weather for your recent runs and for today (see Weather below);</li>
+      <li>coach memory: short notes the coach keeps between chats about your training (rules, preferences, routine, recent decisions, and open questions). They are encrypted, stored only for your account, and never include health details. Hona’s server opens them to give them to the coach. Decisions and open questions stop being used after 14 days, but stay stored until you delete your account.</li>
     </ul>
-    <p>Hona does not send your name, email address, account ID, exact date of birth, location or GPS routes, or raw second-by-second sensor data.</p>
+    <p>Hona does not send your name, email address, account ID, exact date of birth, location or GPS routes, raw second-by-second sensor data, or blood glucose.</p>
     <p>Hona never sends Strava data to AI features. A run that only Strava recorded is left out, and a run that another device also recorded is sent as that device recorded it.</p>
     <h3>Weather</h3>
-    <p>When the coach answers you, Hona looks up the weather for your recent runs and for today, so the coach can allow for heat, wind and rain. To do that, Hona's server sends <strong>Apple Weather</strong> each recent run's starting area and start time, and the home area you set in Profile (or, if you have not set one, your most recent run's starting area), all rounded to about 1 km. Hona does not store these areas, and the coach receives only the weather (temperature, wind, sky and humidity), never a location. This happens only while the AI coach is on. When you set a home area, you type a city or ZIP code, and Apple's geocoding service turns it into that area.</p>
+    <p>When the coach answers you, Hona looks up the weather for your recent runs and for today, so the coach can allow for heat, wind, and rain. To do that, Hona’s server sends <strong>Apple Weather</strong> each recent run’s starting area and start time, and the home area you set in Profile (or, if you have not set one, your most recent run’s starting area), all rounded to about 1 km. Hona does not store these areas, and the coach receives only the weather (temperature, wind, sky, and humidity), never a location. This happens only while the AI coach is on. When you set a home area, you type a city or ZIP code, and Apple’s geocoding service turns it into that area.</p>
     <h3>How Anthropic handles it</h3>
-    <p>Anthropic processes this data only to return a response to Hona, under its Commercial Terms and Data Processing Addendum, which do not allow Anthropic to train its models on it. Anthropic deletes it within 30 days. The one exception is content Anthropic's automated safety systems flag as breaking its Usage Policy, which it may keep for up to 2 years.</p>
+    <p>Anthropic processes this data only to return a response to Hona, under its Commercial Terms and Data Processing Addendum, which do not allow Anthropic to train its models on it. Anthropic deletes it within 30 days. The one exception is content Anthropic’s automated safety systems flag as breaking its Usage Policy, which it may keep for up to 2 years.</p>
     <h3>Rating the coach, and sharing a conversation</h3>
-    <p>You can give any coach reply or note a thumbs up or down. With a thumbs down you can pick a reason, and for Other write a short note of up to 200 characters. Hona keeps the rating, the reason and which feature wrote the reply with your account until you delete your account. A rating does not include the reply's text or any of your data.</p>
-    <p>With a thumbs down you can also choose to share that conversation to help improve Hona. Only then does Hona keep a copy of the conversation and the data the coach was given for it. Only Hona's administrators can read it, it is not sent to Anthropic again, and it is deleted automatically after 90 days. Any data that came from Garmin is removed from what is kept.</p>
+    <p>You can give any coach reply or note a thumbs up or down. With a thumbs down you can pick a reason, and for Other write a short note of up to 200 characters. Hona keeps the rating, the reason, and which feature wrote the reply with your account until you delete your account. A rating does not include the reply’s text or any of your data.</p>
+    <p>With a thumbs down you can also choose to share that conversation to help improve Hona. Only then does Hona keep a copy of the conversation and the data the coach was given for it. Only Hona’s administrators can read it, it is not sent to Anthropic again, and it is deleted automatically after 90 days, or sooner if you delete your account. Any data that came from Garmin is removed from what is kept.</p>
     <h3>No AI training on Garmin data</h3>
-    <p>Data from Garmin, and anything derived from it, is never used to train, evaluate or improve any AI model, whether Hona's, Anthropic's or anyone else's.</p>
+    <p>Data from Garmin, and anything derived from it, is never used to train, evaluate, or improve any AI model, whether Hona’s, Anthropic’s, or anyone else’s.</p>
     <h3>AI answers can be wrong</h3>
-    <p>AI responses are suggestions about your training, not medical advice. Check with a doctor about pain, illness or injury.</p>
+    <p>AI responses are suggestions about your training, not medical advice. Check with a doctor about pain, illness, or injury.</p>
 
     <h2>6. How we share information</h2>
     <p>We share information only as described here:</p>
@@ -227,15 +253,16 @@
       <li><strong>With your linked coach (or athletes):</strong> If you are an athlete linked to a coach, your shared training, recovery, activity, and message data is visible to that coach. If you are a coach, your athletes can exchange messages with you. Linking is initiated by you.</li>
       <li><strong>Service providers (sub-processors) that process data on our behalf:</strong>
         <ul>
-          <li><strong>Google LLC (Firebase Authentication, Cloud Firestore, Cloud Functions, Google Analytics for Firebase):</strong> account, authentication, encrypted data hosting, server processing, and usage analytics as described in Section 2.4.</li>
-          <li><strong>Functional Software, Inc. (Sentry):</strong> crash and error reports, as described in Section 2.4.</li>
+          <li><strong>Google LLC (Firebase Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Cloud Logging, Firebase Cloud Messaging, Google Analytics):</strong> account, authentication, data hosting, server processing, server logs, notifications, and usage analytics as described in Sections 2.6 and 2.7.</li>
+          <li><strong>Functional Software, Inc. (Sentry):</strong> crash and error reports, as described in Section 2.6.</li>
           <li><strong>Anthropic, PBC (Claude API):</strong> AI insight generation, as described in Section 5.</li>
           <li><strong>Apple (Apple Weather):</strong> weather for the AI coach, as described in Section 5.</li>
         </ul>
       </li>
+      <li><strong>Apple:</strong> the App Store handles subscription payments (Section 2.5), and Apple’s push service delivers notifications you allow (Section 2.4).</li>
       <li><strong>Data sources you authorize:</strong> Oura, Whoop, and Wahoo. When you connect these, you are subject to their own privacy policies, and you can disconnect them at any time in Hona.</li>
-      <li><strong>Garmin:</strong> When you connect Garmin, Hona receives data from Garmin Connect as described in Section 2.2, and, when you ask, sends your planned runs to Garmin Connect. Data stored in Garmin Connect is covered by Garmin's own privacy policy. We do not sell data from Garmin or share it with advertisers or data brokers.</li>
-      <li><strong>Food databases:</strong> when you search for or scan a food, the search term or barcode is sent to the <strong>USDA FoodData Central</strong> and <strong>Open Food Facts</strong> services. These requests contain food queries, not your personal or health data.</li>
+      <li><strong>Garmin:</strong> When you connect Garmin, Hona receives data from Garmin Connect as described in Section 2.2, and, when you ask, sends your planned runs to Garmin Connect. Data stored in Garmin Connect is covered by Garmin’s own privacy policy. We do not sell data from Garmin or share it with advertisers or data brokers.</li>
+      <li><strong>Food databases:</strong> when you search for or scan a food, the search term or barcode is sent from your iPhone to the <strong>USDA FoodData Central</strong> and <strong>Open Food Facts</strong> services. These requests contain food queries, not your personal or health data.</li>
       <li><strong>Legal and safety:</strong> we may disclose information if required by law, or to protect the rights, safety, or property of users or the public.</li>
       <li><strong>Business transfers:</strong> if Hona or Peter Jones Experience Design LLC is involved in a merger, acquisition, or asset sale, your information may be transferred, subject to this policy.</li>
     </ul>
@@ -243,12 +270,15 @@
     <div class="table-wrap"><table>
       <thead><tr><th>Who</th><th>What for</th><th>What they receive</th></tr></thead>
       <tbody>
-        <tr><td>Google (Firebase, Cloud Firestore, Cloud Functions)</td><td>Hosting, database, sign-in and server processing</td><td>Your account and all data you sync to Hona</td></tr>
-        <tr><td>Google (Google Analytics for Firebase)</td><td>Usage analytics (Section 2.4)</td><td>Screens and app events tied to your Hona account ID, never your name, email or Apple Health values</td></tr>
-        <tr><td>Sentry</td><td>Crash and error reports (Section 2.4)</td><td>Error details, your device and app version, your Hona account ID, and a trail of recent app steps</td></tr>
+        <tr><td>Google (Firebase, Cloud Firestore, Cloud Storage, Cloud Functions, Cloud Logging)</td><td>Hosting, database, file storage, sign-in, server processing, and server logs</td><td>Your account and all data you sync to Hona</td></tr>
+        <tr><td>Google (Google Analytics for Firebase)</td><td>App usage analytics (Section 2.6)</td><td>Screens and app events tied to your Hona account ID, an app instance ID, your plan, your device details, and a rough region; never your name, email, or Apple Health values</td></tr>
+        <tr><td>Google (Google Analytics)</td><td>Website analytics (Section 2.7)</td><td>Pages viewed, referrer, device and browser, approximate location, and clicks, on hona.fitness</td></tr>
+        <tr><td>Google (Firebase Cloud Messaging) and Apple (push service)</td><td>Notifications you allow (Section 2.4)</td><td>Your device’s push token and the notification</td></tr>
+        <tr><td>Sentry</td><td>Crash and error reports (Section 2.6)</td><td>Error details, your device and app version, your Hona account ID, and a trail of recent app steps</td></tr>
         <tr><td>Anthropic</td><td>AI features (Section 5), only with your consent</td><td>What Section 5 lists</td></tr>
         <tr><td>Apple (Apple Weather, geocoding)</td><td>Weather for the AI coach (Section 5), only while it is on</td><td>Areas rounded to about 1 km and run times, and the city or ZIP you type for your home area, with no personal data</td></tr>
-        <tr><td>Garmin</td><td>Connected source, and receiving your planned runs</td><td>Your planned runs, when you send them</td></tr>
+        <tr><td>Apple (App Store)</td><td>Subscriptions (Section 2.5)</td><td>Apple handles your purchase; Hona sends Apple nothing about you</td></tr>
+        <tr><td>Garmin</td><td>Connected source, and receiving your planned runs</td><td>Your planned runs and your time zone, when you send them</td></tr>
         <tr><td>Oura, Whoop, Wahoo</td><td>Connected sources you choose</td><td>Only the sign-in needed to read your data</td></tr>
         <tr><td>Apple (HealthKit)</td><td>Reading and writing Health data on your iPhone</td><td>Nothing from Hona; Health data is read on your iPhone</td></tr>
         <tr><td>USDA FoodData Central, Open Food Facts</td><td>Food search</td><td>Your search words or barcode, with no personal data</td></tr>
@@ -268,14 +298,21 @@
     </div>
 
     <h2>8. Data retention and deletion</h2>
-    <p>We retain your data for as long as your account is active. You can:</p>
+    <p>We keep your data for as long as your account is active. You can:</p>
     <ul>
-      <li>Disconnect any wearable or service (Oura, Whoop, Wahoo) at any time, which deletes the stored tokens for that service.</li>
-      <li>Request deletion of your account and associated data by contacting <a href="mailto:peter@hona.fitness">peter@hona.fitness</a>.</li>
+      <li><strong>Delete your account in the app:</strong> Profile, Account and security, Delete account.</li>
+      <li>Ask us to delete your account and data by emailing <a href="mailto:peter@hona.fitness">peter@hona.fitness</a>.</li>
+      <li>Disconnect any wearable or service at any time (see below).</li>
     </ul>
-    <p>When you request account deletion, we remove your live account data from our cloud database (Firebase / Cloud Firestore) within <strong>30 days</strong>. Encrypted copies may persist in our cloud provider's automated, rolling backups for up to an additional <strong>90 days</strong> before they age out; during that window the data is inaccessible to us in normal operations and is overwritten as backups cycle. We may retain a minimal set of records — for example, abuse-prevention or security logs and any documentation we are required to keep for tax or legal compliance — for the period the law requires, stored separately from live account data and not used to personalize the Service.</p>
-    <p>Disconnecting a third-party service (Oura, Whoop, Wahoo) removes its access tokens immediately. Any data we already received from that service before you disconnected remains on your account until you delete it or close your account.</p>
-    <p>You can disconnect Garmin at any time in Profile, Connections, or by removing Hona in Garmin Connect. Either way Hona stops receiving new data from Garmin. Data already received stays in your account until you delete it or your account.</p>
+    <p>When you delete your account in the app, Hona erases your data straight away: your account data in our database, the files in our file storage (including run files and their GPS tracks), any conversations you shared, and your Garmin and Wahoo connections. If any part can’t be erased, the app keeps your account and asks you to try again, and we are alerted. If you ask by email, we delete your data within <strong>30 days</strong>.</p>
+    <p>Some records are kept after deletion:</p>
+    <ul>
+      <li><strong>AI cost records:</strong> Hona keeps a record of what each AI request cost, for accounting and to keep AI spending within budget. When you delete your account, your account ID is removed from these records, so they no longer link to you.</li>
+      <li><strong>Short-term copies:</strong> Hona keeps no backups of your data. Deleted database records may remain in Google’s short-term version history for up to about <strong>an hour</strong>, and deleted files for up to <strong>7 days</strong>, before they’re gone for good.</li>
+      <li><strong>Logs and reports:</strong> server logs (Section 2.6) are deleted automatically after 30 days. Error reports stay in Sentry until Sentry’s retention period ends. Google Analytics keeps app and website data for the retention period set in Google Analytics.</li>
+      <li><strong>Legal records:</strong> we may keep a minimal set of records, such as security records or documents we must keep for tax or legal reasons, for as long as the law requires. They are stored apart from your account data and are not used to personalize the Service.</li>
+    </ul>
+    <p><strong>Disconnecting a service:</strong> disconnecting Oura, Whoop, or Wahoo in Hona removes its access tokens straight away. You can disconnect Garmin in Profile, Connections, or by removing Hona in Garmin Connect. Either way Hona stops receiving new data from that service, and the tokens Hona holds for it are deleted. Data Hona already received stays in your account until you delete it or your account.</p>
 
     <h2>9. Your privacy rights</h2>
     <p>Depending on where you live, you may have rights to access, correct, delete, or export your personal data, to object to or restrict certain processing, and to withdraw consent. This includes rights under the EU/UK GDPR and the California Consumer Privacy Act (CCPA/CPRA). To exercise any of these rights, contact <a href="mailto:peter@hona.fitness">peter@hona.fitness</a>. We will not discriminate against you for exercising them.</p>
@@ -284,25 +321,25 @@
       <li><strong>See and correct your data:</strong> your profile, plan, runs, recovery and meals are in the app, and you can edit your profile and your own logs there.</li>
       <li><strong>Export your data:</strong> Profile, Account and security, Export.</li>
       <li><strong>Delete your account and data:</strong> Profile, Account and security, Delete account.</li>
-      <li><strong>Withdraw consent for a data source:</strong> disconnect it in Profile, Connections. For Apple Health, change Hona's access in the Health app or in iOS Settings, Privacy and Security, Health.</li>
+      <li><strong>Withdraw consent for a data source:</strong> disconnect it in Profile, Connections. For Apple Health, change Hona’s access in the Health app or in iOS Settings, Privacy and Security, Health.</li>
       <li><strong>Withdraw consent for AI features:</strong> turn them off in Profile, AI coach.</li>
     </ul>
     <p>You can also email <a href="mailto:peter@hona.fitness">peter@hona.fitness</a>. We answer within 30 days. If you are in the EEA or the UK and are not satisfied with our answer, you can complain to your local data protection authority.</p>
     <p>If you are in the EEA or UK, our legal bases for processing are your <strong>consent</strong> (for health data and connected services), <strong>performance of a contract</strong> (to provide the Service), and our <strong>legitimate interests</strong> (to secure and improve the Service).</p>
 
     <h2>10. International data transfers</h2>
-    <p>Hona’s cloud infrastructure and analytics (Google Firebase), AI provider (Anthropic) and error reporting (Sentry) are based in the <strong>United States</strong>, so your data may be processed there. Where required, we rely on appropriate safeguards such as Standard Contractual Clauses for international transfers.</p>
+    <p>Hona’s cloud infrastructure and analytics (Google), AI provider (Anthropic), and error reporting (Sentry) are based in the <strong>United States</strong>, so your data may be processed there. Where required, we rely on appropriate safeguards such as Standard Contractual Clauses for international transfers.</p>
 
-    <h2>11. Children's privacy</h2>
+    <h2>11. Children’s privacy</h2>
     <p>Hona is not directed to children. You must be at least <strong>16 years old</strong> to create an account or use the Service.</p>
-    <p>In the United States, we comply with the <strong>Children's Online Privacy Protection Act (COPPA)</strong>: we do not knowingly collect, use, or disclose personal information from children under 13. In jurisdictions that set a higher minimum age for digital consent (for example, age 16 under the EU GDPR), we apply that higher threshold. If we discover that we have collected personal information from a child below the applicable age, we will delete that information and close the associated account promptly.</p>
+    <p>In the United States, we comply with the <strong>Children’s Online Privacy Protection Act (COPPA)</strong>: we do not knowingly collect, use, or disclose personal information from children under 13. In jurisdictions that set a higher minimum age for digital consent (for example, age 16 under the EU GDPR), we apply that higher threshold. If we discover that we have collected personal information from a child below the applicable age, we will delete that information and close the associated account promptly.</p>
     <p>Parents or guardians who believe a child has provided us personal data can contact <a href="mailto:peter@hona.fitness">peter@hona.fitness</a> and we will act on the request without delay.</p>
 
     <h2>12. Changes to this policy</h2>
     <p>We may update this policy from time to time. We will post the updated version with a new “Last updated” date and, for material changes, provide notice in the app or by email.</p>
 
     <h2>13. Contact us</h2>
-    <p><strong>Hona — Peter Jones Experience Design LLC</strong><br>
+    <p><strong>Hona, by Peter Jones Experience Design LLC</strong><br>
     Email: <a href="mailto:peter@hona.fitness">peter@hona.fitness</a></p>
   </main>
 

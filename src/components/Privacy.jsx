@@ -5,7 +5,7 @@ const base = import.meta.env.BASE_URL
 const claims = [
   {
     title: 'Encrypted before upload',
-    body: 'Sensitive health, activity, and message fields are encrypted on your device with AES-256-GCM before they ever reach the cloud.'
+    body: 'Most health, activity, and message fields are encrypted on your device with AES-256-GCM before they ever reach the cloud.'
   },
   {
     title: 'No ads',
