@@ -3,6 +3,7 @@ const base = import.meta.env.BASE_URL
 const termsUrl         = `${base}terms.html`
 const privacyUrl       = `${base}privacy.html`
 const accessibilityUrl = `${base}accessibility.html`
+const supportUrl       = `${base}support.html`
 
 // Footer: the wordmark and pronunciation, contact, then legal.
 export default function Footer({ brand }) {
@@ -27,6 +28,7 @@ export default function Footer({ brand }) {
             <a href={termsUrl}         className="hover:text-ink transition-colors">Terms of Service</a>
             <a href={privacyUrl}       className="hover:text-ink transition-colors">Privacy Policy</a>
             <a href={accessibilityUrl} className="hover:text-ink transition-colors">Accessibility</a>
+            <a href={supportUrl}       className="hover:text-ink transition-colors">Support</a>
           </nav>
         </div>
       </div>
