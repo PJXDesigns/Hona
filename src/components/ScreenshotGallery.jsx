@@ -6,45 +6,61 @@ import DeviceFrame from './DeviceFrame.jsx'
 //                 iPhone 18 Pro, silver, transparent background, WebP). Shown
 //                 as is.
 //   otherwise     A raw 1206x2622 capture shown inside the coded DeviceFrame.
-// The framed screens are from the current UI (Nov 2026), captured from the
-// simulator's fixture mode with sample data (athlete "Alex"). The coded-frame
-// screens still show the previous UI until Train, Body and Coach are redone.
+// The framed screens are the app's demo athlete (Alex) on Sun Nov 29, the same
+// morning "A morning with Hona" tells, captured from Hona main with the
+// simulator's clock set to each screen's time.
 // Reorder by moving entries in this array; copy lives alongside each src.
 const base = import.meta.env.BASE_URL
-// Previous-UI screens (program, body, workout, season, coach) are hidden until
-// Train, Body and Coach are redone; their images stay in /public/mockups.
+// Previous-UI screens (program, body, workout, season, coach) stay in
+// /public/mockups but are no longer shown.
 const screens = [
   {
     key: 'home',
     framed: true,
-    src: `${base}mockups/home.webp`,
-    alt: 'Hona Home: Recovery 89, well recovered, with last night’s HRV, sleep and training load and a note from the Coach.',
+    src: `${base}mockups/morning/home.webp`,
+    alt: 'Hona Home: Recovery 79, recovered, with last night’s HRV 63 ms, sleep 7:41, load rising and resting heart rate 48.',
     label: 'One clear read, every morning.',
-    caption: 'Your Recovery score from last night’s HRV, sleep, and resting heart rate, set against your training load, with a short note from the Coach on what it means for today.'
+    caption: 'Your Recovery score from last night’s HRV, sleep, and resting heart rate, set against your training load, with the signal furthest from your normal.'
+  },
+  {
+    key: 'body',
+    framed: true,
+    src: `${base}mockups/morning/body.webp`,
+    alt: 'Hona Body: Recovery 79 from Whoop over a figure, with sleep 7:41, HRV 63 ms, load rising and no soreness, and a morning check-in.',
+    label: 'How your body came through the night.',
+    caption: 'Sleep, HRV, load, and soreness around one figure, with the Recovery they add up to and a one-tap check-in on how you feel.'
+  },
+  {
+    key: 'train',
+    framed: true,
+    src: `${base}mockups/morning/train.webp`,
+    alt: 'Hona Train: 63 days to race, and this week at 24.9 of 44.9 mi, Monday to Sunday, with today’s 14.3 mi long run, 25 min at goal pace.',
+    label: 'Today, inside its week.',
+    caption: 'This week’s runs with today in them, inside the build toward race day and the pace your fitness supports.'
   },
   {
     key: 'fuel',
     framed: true,
-    src: `${base}mockups/fuel.webp`,
-    alt: 'Hona Fuel: a 24-hour dial showing 210 of 576 g net carbs, with Before, During and After windows around a long run.',
+    src: `${base}mockups/morning/fuel.webp`,
+    alt: 'Hona Fuel at 6:30: a 24-hour dial with Before, During and After windows around a two-hour long run at 07:00, its During target 90 g.',
     label: 'The whole day on one dial.',
-    caption: 'Net carbs against the day’s target on a 24-hour dial, with Before, During, and After windows around every session.'
+    caption: 'The day’s carbs on a 24-hour dial, with Before, During, and After windows around every session.'
   },
   {
     key: 'fuel-during',
     framed: true,
-    src: `${base}mockups/fuel-during.webp`,
-    alt: 'Hona Fuel, the During window of a long run: four gels across 07:00 to 09:10, 100 of 98 g carbs at 46 g per hour.',
+    src: `${base}mockups/morning/during.webp`,
+    alt: 'Hona Fuel, the During window of a long run, 07:00 to 09:00: five entries on the clock, 140 of 75 g carbs at 70 g per hour.',
     label: 'Inside the run.',
     caption: 'Open a window and the dial opens with it: every gel on the clock, your carbs per hour, and how it compares to the guidance for a run that long.'
   },
   {
     key: 'fuel-during-logged',
     framed: true,
-    src: `${base}mockups/fuel-during-logged.webp`,
-    alt: 'Hona Fuel, the During window’s log: three Maurten Gel 100s and one Gel 100 CAF 100, with carbs, sodium and caffeine for each.',
+    src: `${base}mockups/morning/logged.webp`,
+    alt: 'Hona Fuel, the During window’s log: four Maurten Gel 100s, one with caffeine, and a Maurten Drink Mix 160, with carbs, sodium and caffeine for each.',
     label: 'What you actually took.',
-    caption: 'Each gel with its carbs, sodium, and caffeine, plus the longest gap between them, so the next long run starts from what worked.'
+    caption: 'Each gel and drink with its carbs, sodium, and caffeine, plus the longest gap between them, so the next long run starts from what worked.'
   }
 ]
 

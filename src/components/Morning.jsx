@@ -8,18 +8,20 @@ import { useEffect, useRef, useState } from 'react'
 //
 // Everything shown is the app's demo athlete on one real computed morning:
 // Alex, Sun Nov 29, week 6 of a marathon build, a 2:00 long run at 07:00.
-// Each screen is captured at its step's time from Hona main (the demo, with
-// the simulator's clock set to that moment), in the Screeny frame (iPhone 18
-// Pro, silver).
+// Each screen is captured from Hona main's demo with the simulator's clock
+// set to its step's time (Run and Review both after the run, at 09:20), in
+// the Screeny frame (iPhone 18 Pro, silver).
 const base = import.meta.env.BASE_URL
 
 const screens = {
   home:  { src: `${base}mockups/morning/home.webp`, alt: 'Hona Home at 5:40 on Sunday: Recovery 79, recovered, with last night’s HRV 63 ms, sleep 7:41, load rising and resting heart rate 48.' },
   body:  { src: `${base}mockups/morning/body.webp`, alt: 'Hona Body: Recovery 79 from Whoop over a figure, with sleep 7:41, HRV 63 ms, load rising and no soreness, and a morning check-in.' },
   train: { src: `${base}mockups/morning/train.webp`, alt: 'Hona Train: 63 days to race, and this week at 24.9 of 44.9 mi, Monday to Sunday, with today’s 14.3 mi long run, 25 min at goal pace.' },
-  fuel:  { src: `${base}mockups/morning/fuel.webp`, alt: 'Hona Fuel at 6:30: a 24-hour dial with Before, During and After windows around a two-hour long run at 07:00, its During target 90 g.' }
+  fuel:  { src: `${base}mockups/morning/fuel.webp`, alt: 'Hona Fuel at 6:30: a 24-hour dial with Before, During and After windows around a two-hour long run at 07:00, its During target 90 g.' },
+  during: { src: `${base}mockups/morning/during.webp`, alt: 'Hona Fuel, the During window of the long run, 07:00 to 09:00: five entries on the clock, 140 of 75 g carbs at 70 g per hour.' },
+  logged: { src: `${base}mockups/morning/logged.webp`, alt: 'Hona Fuel, the During log: four Maurten Gel 100s, one with caffeine, and a Maurten Drink Mix 160, with carbs, sodium and caffeine.' }
 }
-const order = ['home', 'body', 'train', 'fuel']
+const order = ['home', 'body', 'train', 'fuel', 'during', 'logged']
 
 const steps = [
   {
@@ -62,6 +64,25 @@ const steps = [
     screen: 'fuel',
     title: 'Fuel the session, not just the day.',
     body: 'The day’s carbs sit on a 24-hour dial, with Before, During, and After windows around every session. Half an hour before a two-hour long run, its During window already has a target: 90 g.'
+  },
+  {
+    time: '07:00',
+    name: 'Run',
+    screen: 'during',
+    title: 'Inside the run.',
+    body: 'Open the During window and the dial opens with it: every gel on the clock, and your carbs per hour against the guidance for a run that long.',
+    stats: [
+      { name: 'Carbs', value: '140', unit: 'of 75 g' },
+      { name: 'Rate', value: '70', unit: 'g/hr' },
+      { name: 'Guidance', value: '30–60', unit: 'g/hr' }
+    ]
+  },
+  {
+    time: '09:20',
+    name: 'Review',
+    screen: 'logged',
+    title: 'What you actually took.',
+    body: 'Each gel and drink with its carbs, sodium, and caffeine, and the longest gap between them, so the next long run starts from what worked.'
   }
 ]
 
@@ -137,7 +158,7 @@ export default function Morning() {
           <div className="label">A morning with Hona</div>
           <h2 className="mt-5 title-section">What one clear day looks like.</h2>
           <p className="mt-6 body">
-            One athlete&rsquo;s Sunday in week 6 of a marathon build, from waking up to the start of
+            One athlete&rsquo;s Sunday in week 6 of a marathon build, from waking up to the end of
             a two-hour long run. Sample data, real screens.
           </p>
         </div>
