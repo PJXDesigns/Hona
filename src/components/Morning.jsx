@@ -6,18 +6,20 @@ import { useEffect, useRef, useState } from 'react'
 // to that step's screen as you scroll. On small screens each step carries
 // its own screen inline.
 //
-// Everything shown is the same sample morning the app's fixture mode
-// renders: athlete Alex, Thu Oct 22, week 6 of a marathon build, a 2:10 long
-// run at 07:00. Screens are Screeny renders (iPhone 18 Pro, silver).
+// Everything shown is the app's demo athlete on one real computed morning:
+// Alex, Sun Nov 29, week 6 of a marathon build, a 2:00 long run at 07:00.
+// Each screen is captured at its step's time from Hona main (the demo, with
+// the simulator's clock set to that moment), in the Screeny frame (iPhone 18
+// Pro, silver).
 const base = import.meta.env.BASE_URL
 
 const screens = {
-  home:   { src: `${base}mockups/home.webp`, alt: 'Hona Home: Recovery 89, well recovered, with last night’s HRV, sleep and load and a note from the Coach.' },
-  fuel:   { src: `${base}mockups/fuel.webp`, alt: 'Hona Fuel: a 24-hour dial showing 210 of 576 g net carbs, with Before, During and After windows around a long run.' },
-  during: { src: `${base}mockups/fuel-during.webp`, alt: 'Hona Fuel, the During window: four gels across 07:00 to 09:10, 100 of 98 g carbs at 46 g per hour.' },
-  logged: { src: `${base}mockups/fuel-during-logged.webp`, alt: 'Hona Fuel, the During log: three Maurten Gel 100s and one Gel 100 CAF 100, with carbs, sodium and caffeine.' }
+  home:  { src: `${base}mockups/morning/home.webp`, alt: 'Hona Home at 5:40 on Sunday: Recovery 79, recovered, with last night’s HRV 63 ms, sleep 7:41, load rising and resting heart rate 48.' },
+  body:  { src: `${base}mockups/morning/body.webp`, alt: 'Hona Body: Recovery 79 from Whoop over a figure, with sleep 7:41, HRV 63 ms, load rising and no soreness, and a morning check-in.' },
+  train: { src: `${base}mockups/morning/train.webp`, alt: 'Hona Train: 63 days to race, and this week at 24.9 of 44.9 mi, Monday to Sunday, with today’s 14.3 mi long run, 25 min at goal pace.' },
+  fuel:  { src: `${base}mockups/morning/fuel.webp`, alt: 'Hona Fuel at 6:30: a 24-hour dial with Before, During and After windows around a two-hour long run at 07:00, its During target 90 g.' }
 }
-const order = ['home', 'fuel', 'during', 'logged']
+const order = ['home', 'body', 'train', 'fuel']
 
 const steps = [
   {
@@ -27,9 +29,9 @@ const steps = [
     title: 'Your night is already in.',
     body: 'HRV, sleep, and resting heart rate arrive from the wearable you already wear. There is nothing to log.',
     stats: [
-      { name: 'HRV', value: '58', unit: 'ms' },
-      { name: 'Sleep', value: '7:05' },
-      { name: 'Resting HR', value: '49', unit: 'bpm' }
+      { name: 'HRV', value: '63', unit: 'ms' },
+      { name: 'Sleep', value: '7:41' },
+      { name: 'Resting HR', value: '48', unit: 'bpm' }
     ]
   },
   {
@@ -37,34 +39,29 @@ const steps = [
     name: 'Read',
     screen: 'home',
     title: 'One score for the day.',
-    body: 'Hona sets last night against your own normal and against this week’s training load. The Coach says what it means for the session you have planned.',
+    body: 'Hona sets last night against your own normal and against this week’s training load, then says which signal is furthest from it.',
     recovery: true
+  },
+  {
+    time: '06:10',
+    name: 'Body',
+    screen: 'body',
+    title: 'How your body came through the night.',
+    body: 'Sleep, HRV, load, and soreness sit around one figure, with the Recovery they add up to. One tap says how you feel, and it joins the rest.'
+  },
+  {
+    time: '06:20',
+    name: 'Train',
+    screen: 'train',
+    title: 'Today, inside its week.',
+    body: 'Today’s long run sits in this week’s plan, and the week sits in the build toward race day, with the pace your fitness supports.'
   },
   {
     time: '06:30',
     name: 'Fuel',
     screen: 'fuel',
     title: 'Fuel the session, not just the day.',
-    body: 'The day’s net carbs sit on a 24-hour dial, with Before, During, and After windows around every session. Before a 07:00 long run, the Before window is a 20–30 g top-up.'
-  },
-  {
-    time: '07:00',
-    name: 'Run',
-    screen: 'during',
-    title: 'Inside the run.',
-    body: 'Open the During window and the dial opens with it: every gel on the clock, and your carbs per hour against the guidance for a run that long.',
-    stats: [
-      { name: 'Carbs', value: '100', unit: 'of 98 g' },
-      { name: 'Rate', value: '46', unit: 'g/hr' },
-      { name: 'Guidance', value: '30–60', unit: 'g/hr' }
-    ]
-  },
-  {
-    time: '09:10',
-    name: 'Review',
-    screen: 'logged',
-    title: 'What you actually took.',
-    body: 'Each gel with its carbs, sodium, and caffeine, and the longest gap between them, so the next long run starts from what worked.'
+    body: 'The day’s carbs sit on a 24-hour dial, with Before, During, and After windows around every session. Half an hour before a two-hour long run, its During window already has a target: 90 g.'
   }
 ]
 
@@ -84,41 +81,23 @@ function Stats({ items }) {
   )
 }
 
-// The coach header's four-point star.
-function Star() {
-  return (
-    <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true">
-      <path d="M6 0 C6.5 3.6 8.4 5.5 12 6 C8.4 6.5 6.5 8.4 6 12 C5.5 8.4 3.6 6.5 0 6 C3.6 5.5 5.5 3.6 6 0 Z" fill="currentColor" />
-    </svg>
-  )
-}
-
 // Recovery, drawn with the app's own pieces: label, numeral, status, rail,
-// and a coach note with its header and basis line.
+// and the read Home gives under it, with its basis line.
 function RecoveryRead() {
   return (
-    <div className="mt-9 max-w-[28rem]" aria-label="Example: a Recovery score of 89, well recovered">
+    <div className="mt-9 max-w-[28rem]" aria-label="Example: a Recovery score of 79, recovered">
       <div className="label">Recovery</div>
       <div className="mt-label-gap flex items-baseline gap-4">
-        <span className="font-display font-semibold text-ink text-[56px] leading-[0.95] tracking-[-1.6px]">89</span>
-        <span className="font-display font-semibold text-good text-[19px] leading-[1.25]">Well recovered</span>
+        <span className="font-display font-semibold text-ink text-[56px] leading-[0.95] tracking-[-1.6px]">79</span>
+        <span className="font-display font-semibold text-good text-[19px] leading-[1.25]">Recovered</span>
       </div>
-      <div className="mt-5 rail"><div className="rail-fill" style={{ width: '89%' }} /></div>
-
-      <div className="mt-8 pt-5 border-t border-rule">
-        <div className="flex items-center justify-between">
-          <span className="label text-sage inline-flex items-center gap-2"><Star /> Coach</span>
-          <span className="unit">AI-GENERATED</span>
-        </div>
-        <p className="mt-4 font-serif text-[16px] leading-[1.6] text-ink">
-          Recovery is close to your normal, with sleep a little short of your need. Keep
-          today&rsquo;s run as written, at the easy end of its range.
-        </p>
-        <p className="mt-3 font-serif text-[13px] leading-[1.5] text-ink-3">
-          Based on last night&rsquo;s HRV, resting HR and sleep from Whoop, this week&rsquo;s load from
-          your runs, and today&rsquo;s plan.
-        </p>
-      </div>
+      <div className="mt-5 rail"><div className="rail-fill" style={{ width: '79%' }} /></div>
+      <p className="mt-6 font-serif text-[16px] leading-[1.6] text-ink">
+        Your signals are close to your normal this morning.
+      </p>
+      <p className="mt-3 font-serif text-[13px] leading-[1.5] text-ink-3">
+        From last night&rsquo;s HRV, resting HR and sleep on Whoop, and this week&rsquo;s load from your runs.
+      </p>
     </div>
   )
 }
@@ -158,7 +137,7 @@ export default function Morning() {
           <div className="label">A morning with Hona</div>
           <h2 className="mt-5 title-section">What one clear day looks like.</h2>
           <p className="mt-6 body">
-            One athlete&rsquo;s Thursday in week 6 of a marathon build, from waking up to the end of
+            One athlete&rsquo;s Sunday in week 6 of a marathon build, from waking up to the start of
             a two-hour long run. Sample data, real screens.
           </p>
         </div>
