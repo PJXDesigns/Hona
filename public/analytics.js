@@ -4,7 +4,8 @@
 // One small file, loaded by index.html and by each static legal page, so every
 // page gets the same tag. It sends:
 //   page_view        on every page load (gtag's default)
-//   beta_click       on links to the beta signup (#beta) or TestFlight
+//   beta_click       on links to the beta signup (/beta, or #beta) or TestFlight
+//   beta_signup      when the /beta form is sent, with only `list` (beta or waitlist)
 //   app_store_click  on App Store links, once there are any
 //   social_click     on social links, with the network as `network`
 // UTM parameters on the landing URL are read by GA4 itself.
@@ -64,7 +65,7 @@
 
     if (url.protocol === 'mailto:' || url.protocol === 'tel:') return null
     if (hostMatches(h, 'testflight.apple.com')) return { name: 'beta_click', url: url }
-    if (url.origin === location.origin && url.hash === '#beta') return { name: 'beta_click', url: url }
+    if (url.origin === location.origin && (url.hash === '#beta' || /^\/beta(\.html)?$/.test(url.pathname))) return { name: 'beta_click', url: url }
     if (hostMatches(h, 'apps.apple.com') || hostMatches(h, 'itunes.apple.com')) return { name: 'app_store_click', url: url }
     for (var i = 0; i < SOCIAL.length; i++) {
       if (hostMatches(h, SOCIAL[i][0])) return { name: 'social_click', url: url, network: SOCIAL[i][1] }

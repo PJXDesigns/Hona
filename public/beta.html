@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <!-- Google Analytics 4 (HONA-292). See /analytics.js. -->
+  <script src="/analytics.js" async></script>
+  <script src="/beta-config.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#F8F7F2" />
+  <title>Join the beta · Hona</title>
+  <meta name="description" content="Join the free Hona beta on iPhone. Tell us how you train and get the TestFlight link." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper-50: #FDFDFB; --paper-100: #F8F7F2; --paper-200: #F2F0E9; --paper-300: #E8E5DC; --paper-400: #D6D2C6;
+      --ink-300: #787570; --ink-400: #5B5853; --ink-500: #3F3D38; --ink-700: #26241F; --ink-900: #141412;
+      --accent: #5A3D1F; --accent-600: #4A3018;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-feature-settings: "kern", "liga", "calt";
+      -webkit-font-smoothing: antialiased;
+      background: var(--paper-100);
+      color: var(--ink-700);
+      line-height: 1.65;
+    }
+    header.site {
+      max-width: 880px; margin: 0 auto; padding: 24px 28px 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--paper-300);
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink-900); font-weight: 700; letter-spacing: -0.02em;
+    }
+    .brand svg { width: 22px; height: 22px; color: var(--ink-900); }
+    nav a {
+      color: var(--ink-400); text-decoration: none; font-size: 14px; margin-left: 24px;
+    }
+    nav a:hover { color: var(--ink-900); }
+    main {
+      max-width: 720px; margin: 0 auto; padding: 56px 28px 96px;
+    }
+    .eyebrow {
+      display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 44px; line-height: 1.05; letter-spacing: -0.04em; font-weight: 800;
+      color: var(--ink-900); margin: 0 0 12px;
+    }
+    .effective {
+      font-size: 13px; color: var(--ink-300); margin: 0 0 40px;
+    }
+    h2 {
+      font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 700;
+      color: var(--ink-900); margin: 48px 0 12px;
+    }
+    h3 {
+      font-size: 16px; font-weight: 600; color: var(--ink-700); margin: 28px 0 8px;
+    }
+    p { margin: 0 0 16px; font-size: 16px; }
+    ul { margin: 0 0 16px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { color: var(--accent-600); }
+    strong { font-weight: 600; color: var(--ink-900); }
+    .callout {
+      margin: 32px 0; padding: 18px 22px; border-left: 3px solid var(--accent);
+      background: var(--paper-50); border-radius: 0 12px 12px 0;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+    footer.site {
+      max-width: 880px; margin: 0 auto; padding: 24px 28px 48px;
+      border-top: 1px solid var(--paper-300); color: var(--ink-400); font-size: 13px;
+      display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    }
+    footer.site a { color: var(--ink-400); text-decoration: none; }
+    footer.site a:hover { color: var(--ink-900); }
+    .toc { margin: 0 0 8px; padding-left: 22px; }
+    .toc li { margin-bottom: 4px; }
+    [hidden] { display: none !important; }
+    .lede { font-size: 18px; color: var(--ink-500); margin: 0 0 36px; }
+    form { display: flex; flex-direction: column; gap: 22px; }
+    .field { margin: 0; padding: 0; border: 0; min-width: 0; }
+    .field > label, legend, .row label {
+      display: block; font-size: 14px; font-weight: 600; color: var(--ink-900); margin: 0 0 8px; padding: 0;
+    }
+    .opt { font-weight: 400; color: var(--ink-300); }
+    input[type=text], input[type=email], input[type=date] {
+      width: 100%; height: 46px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--ink-900);
+      background: var(--paper-50); border: 1px solid var(--paper-400); border-radius: 10px; outline: none;
+      -webkit-appearance: none; appearance: none;
+    }
+    input[type=date] { min-height: 46px; }
+    input:focus-visible { border-color: var(--ink-700); box-shadow: 0 0 0 3px var(--paper-300); }
+    .hint { font-size: 13px; color: var(--ink-300); margin: 8px 0 0; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 520px) { .row { grid-template-columns: 1fr; } h1 { font-size: 36px; } }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips label { position: relative; cursor: pointer; }
+    .chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .chips span {
+      display: inline-block; padding: 10px 16px; font-size: 15px; color: var(--ink-700);
+      background: var(--paper-50); border: 1px solid var(--paper-400); border-radius: 999px;
+      transition: background .12s, color .12s, border-color .12s;
+    }
+    .chips label:hover span { border-color: var(--ink-400); }
+    .chips input:checked + span { background: var(--ink-900); border-color: var(--ink-900); color: var(--paper-50); }
+    .chips input:focus-visible + span { box-shadow: 0 0 0 3px var(--paper-300); border-color: var(--ink-700); }
+    .agree { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; cursor: pointer; }
+    .agree input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--ink-900); flex: none; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px;
+      font: inherit; font-size: 16px; font-weight: 600; color: var(--paper-50); background: var(--ink-900);
+      border: 0; border-radius: 999px; cursor: pointer; text-decoration: none; align-self: flex-start;
+    }
+    .btn:hover { background: var(--ink-700); color: var(--paper-50); }
+    .btn[disabled] { opacity: .6; cursor: default; }
+    .error { color: #9B2C1F; font-size: 14px; margin: 0; }
+    .hp { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+    .thanks h2 { margin-top: 0; }
+    [data-invalid] input[type=text], [data-invalid] input[type=email], [data-invalid] .chips span { border-color: #9B2C1F; }
+    [data-invalid].agree { color: #9B2C1F; }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <a href="/" class="brand">
+      <svg viewBox="0 0 1024 1024" aria-hidden="true">
+        <g fill="currentColor">
+          <path d="M464.04,585 C464.22,558.51 464.78,532.52 464.50,506.53 C464.11,471.57 464.72,436.61 464.56,401.64 C464.48,381.99 464.22,362.34 464.11,342.69 C464.07,336.30 464.48,335.98 470.95,335.95 C476.28,335.92 481.62,336.09 486.94,335.89 C491.01,335.74 492.48,337.27 492.44,341.43 C492.27,359.09 492.37,376.76 492.37,394.42 C492.38,433.91 492.38,473.41 492.41,512.90 C492.42,514.84 491.89,516.92 494.03,519.59 C533.81,497.29 573.74,474.91 613.41,452.68 C615.91,454.77 615.29,456.73 615.29,458.44 C615.34,533.76 615.32,609.08 615.45,684.40 C615.46,689.00 614.06,690.63 609.48,690.36 C604.00,690.03 598.48,690.07 592.99,690.33 C588.83,690.53 587.52,688.92 587.56,684.84 C587.72,667.34 587.61,649.84 587.61,632.35 C587.61,590.36 587.61,548.36 587.62,506.37 C587.62,504.41 587.62,502.45 587.62,500.59 C585.25,499.85 583.96,501.17 582.59,501.95 C554.17,518.01 525.81,534.19 497.32,550.13 C493.40,552.32 492.21,554.92 492.23,559.27 C492.39,600.59 492.33,641.92 492.33,683.24 C492.33,690.29 492.33,690.29 485.12,690.31 C480.45,690.31 475.79,690.31 471.12,690.30 C464.08,690.28 464.07,690.28 464.06,682.98 C464.04,664.65 464.03,646.32 464.02,627.99 C464.02,613.83 464.03,599.66 464.04,585 Z"/>
+          <path d="M439.04,511 C439.05,568.49 439.07,625.47 439.07,682.46 C439.07,690.31 439.03,690.31 431.01,690.31 C426.17,690.32 421.32,690.03 416.52,690.39 C411.74,690.75 410.25,688.74 410.67,684.30 C410.91,681.83 410.69,679.31 410.69,676.81 C410.69,565.84 410.69,454.87 410.69,343.90 C410.69,335.92 410.69,335.93 418.63,335.92 C423.13,335.92 427.63,335.89 432.13,335.90 C438.67,335.91 439.01,336.23 439.02,342.54 C439.05,350.21 439.05,357.87 439.05,365.54 C439.05,413.86 439.04,462.18 439.04,511 Z"/>
+          <path d="M562.18,627 C562.15,646.33 562.01,665.16 562.17,683.99 C562.20,688.62 560.94,690.73 555.95,690.38 C550.65,690.01 545.27,690.00 539.97,690.37 C534.95,690.72 533.77,688.56 533.79,683.96 C533.93,649.63 533.86,615.30 533.87,580.97 C533.87,574.47 533.89,567.97 533.92,561.48 C533.92,559.63 533.86,557.67 535.79,556.63 C543.97,552.23 552.19,547.89 560.39,543.53 C561.00,543.71 561.58,543.89 562.18,544.07 C562.18,571.55 562.18,599.02 562.18,627 Z"/>
+        </g>
+      </svg>
+      <span>Hona</span>
+    </a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/privacy.html">Privacy</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="eyebrow">TestFlight beta</span>
+    <h1 id="title">Join the Hona beta</h1>
+    <p class="lede" id="lede">Hona is in a free beta on iPhone. Tell us a little about how you train and you’ll get the TestFlight link straight away. It takes under a minute.</p>
+
+    <form id="beta-form" novalidate>
+      <!-- Honeypot: bots fill this, people never see it. Formspree drops sign-ups that fill it. -->
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <div class="field" data-full="hide">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" />
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" placeholder="you@email.com" />
+        <p class="hint" data-full="hide">Use the email you’ll sign in to TestFlight and Hona with, so we can match your sign-up.</p>
+      </div>
+
+      <fieldset class="field" data-full="hide">
+        <legend>Your watch</legend>
+        <div class="chips">
+          <label><input type="radio" name="watch" value="Garmin" required /><span>Garmin</span></label>
+          <label><input type="radio" name="watch" value="Apple Watch" /><span>Apple Watch</span></label>
+          <label><input type="radio" name="watch" value="COROS" /><span>COROS</span></label>
+          <label><input type="radio" name="watch" value="Other" /><span>Other</span></label>
+          <label><input type="radio" name="watch" value="None" /><span>None</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field" data-full="hide">
+        <legend>Main focus</legend>
+        <div class="chips">
+          <label><input type="radio" name="focus" value="Road running" required /><span>Road running</span></label>
+          <label><input type="radio" name="focus" value="Marathon" /><span>Marathon</span></label>
+          <label><input type="radio" name="focus" value="Triathlon" /><span>Triathlon</span></label>
+          <label><input type="radio" name="focus" value="Other" /><span>Other</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field row" data-full="hide">
+        <div>
+          <label for="race">Next race <span class="opt">optional</span></label>
+          <input id="race" name="next_race" type="text" maxlength="120" placeholder="Boston Marathon" />
+        </div>
+        <div>
+          <label for="race-date">Date <span class="opt">optional</span></label>
+          <input id="race-date" name="next_race_date" type="date" />
+        </div>
+      </div>
+
+      <label class="agree">
+        <input type="checkbox" name="agreed" id="agreed" required />
+        <span>I agree to the <a href="/terms.html#beta" target="_blank" rel="noopener">beta terms</a> and the <a href="/privacy.html#beta-signup" target="_blank" rel="noopener">privacy policy</a>.</span>
+      </label>
+
+      <p class="error" id="error" role="alert" hidden></p>
+      <button type="submit" class="btn" id="submit">Get the TestFlight link</button>
+    </form>
+
+    <section id="thanks" class="thanks" hidden tabindex="-1">
+      <h2 id="thanks-title">You’re in.</h2>
+      <div id="thanks-open">
+        <p>Open this on your iPhone to install Hona from TestFlight:</p>
+        <p><a class="btn" id="tf-link" href="#">Open TestFlight</a></p>
+        <p class="hint">Expect a new build every week or two, with notes on what changed.</p>
+      </div>
+      <p id="thanks-mail" hidden>We’ll email your TestFlight link shortly. Expect a new build every week or two, with notes on what changed.</p>
+      <p id="thanks-full" hidden>We’ll email you when there’s room in the next round.</p>
+    </section>
+  </main>
+
+  <footer class="site">
+    <span>© <span id="y"></span> Hona. Peter Jones Experience Design LLC.</span>
+    <span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="/">Home</a></span>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+  <script>
+  // The beta sign-up (HONA-364). Posts to Formspree, the form provider named
+  // in privacy policy 2.8. Email is the key each sign-up is matched on, against
+  // TestFlight testers and Hona accounts. Change the link or the full flag in
+  // /beta-config.js.
+  ;(function () {
+    var FORM_ENDPOINT = 'https://formspree.io/f/mqejkael'
+    var cfg = window.HONA_BETA || {}
+    var full = cfg.full === true
+    var tf = typeof cfg.testflightUrl === 'string' ? cfg.testflightUrl : ''
+    var hasLink = /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+$/.test(tf) && !/PLACEHOLDER/.test(tf)
+
+    var form = document.getElementById('beta-form')
+    var error = document.getElementById('error')
+    var submit = document.getElementById('submit')
+    var $ = function (id) { return document.getElementById(id) }
+
+    if (full) {
+      document.title = 'The beta is full · Hona'
+      $('title').textContent = 'The beta is full'
+      $('lede').textContent = 'Every place in this round of the beta is taken. Leave your email and we’ll invite you to the next round.'
+      submit.textContent = 'Join the list for the next round'
+      Array.prototype.forEach.call(document.querySelectorAll('[data-full=hide]'), function (el) {
+        el.hidden = true
+        Array.prototype.forEach.call(el.querySelectorAll('input'), function (i) { i.disabled = true })
+      })
+    }
+
+    function value(name) {
+      var el = form.elements[name]
+      if (!el || el.disabled) return ''
+      return (el.value || '').trim()
+    }
+
+    function invalid(el, message) {
+      el.setAttribute('data-invalid', '')
+      error.textContent = message
+      error.hidden = false
+      var focusable = el.matches('input') ? el : el.querySelector('input')
+      if (focusable) focusable.focus()
+      return false
+    }
+
+    function check() {
+      Array.prototype.forEach.call(form.querySelectorAll('[data-invalid]'), function (el) { el.removeAttribute('data-invalid') })
+      error.hidden = true
+      if (!full && !value('name')) return invalid($('name').parentNode, 'Enter your name.')
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value('email'))) return invalid($('email').parentNode, 'Enter a valid email address.')
+      if (!full && !value('watch')) return invalid(form.elements.watch[0].closest('fieldset'), 'Pick your watch, or None.')
+      if (!full && !value('focus')) return invalid(form.elements.focus[0].closest('fieldset'), 'Pick your main focus.')
+      if (!$('agreed').checked) return invalid($('agreed').closest('label'), 'Tick the box to agree to the beta terms and the privacy policy.')
+      return true
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault()
+      if (!check()) return
+      var list = full ? 'waitlist' : 'beta'
+      var email = value('email')
+      var body = {
+        list: list,
+        email: email,
+        agreed_to_beta_terms_and_privacy: 'yes',
+        _subject: full ? 'Hona beta: next-round list' : 'Hona beta sign-up',
+        _replyto: email,
+        _gotcha: form.elements._gotcha.value
+      }
+      if (!full) {
+        body.name = value('name')
+        body.watch = value('watch')
+        body.focus = value('focus')
+        body.next_race = value('next_race')
+        body.next_race_date = value('next_race_date')
+      }
+      submit.disabled = true
+      submit.textContent = 'Sending'
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      }).then(function (res) {
+        if (res.ok) return done(list)
+        return res.json().catch(function () { return null }).then(function (data) {
+          var msg = data && Array.isArray(data.errors) && data.errors.length
+            ? data.errors.map(function (x) { return x.message }).join('. ')
+            : 'Something went wrong. Try again, or email peter@hona.fitness.'
+          fail(msg)
+        })
+      }).catch(function () {
+        fail('Couldn’t reach the server. Check your connection and try again, or email peter@hona.fitness.')
+      })
+    })
+
+    function fail(msg) {
+      error.textContent = msg
+      error.hidden = false
+      submit.disabled = false
+      submit.textContent = full ? 'Join the list for the next round' : 'Get the TestFlight link'
+    }
+
+    function done(list) {
+      // No personal details in analytics: only which list.
+      if (typeof window.gtag === 'function') window.gtag('event', 'beta_signup', { list: list })
+      form.hidden = true
+      $('lede').hidden = true
+      var thanks = $('thanks')
+      thanks.hidden = false
+      $('thanks-open').hidden = full || !hasLink
+      $('thanks-mail').hidden = full || hasLink
+      $('thanks-full').hidden = !full
+      if (full) $('thanks-title').textContent = 'You’re on the list.'
+      if (!full && hasLink) $('tf-link').href = tf
+      thanks.focus()
+      window.scrollTo(0, 0)
+    }
+  })()
+  </script>
+</body>
+</html>

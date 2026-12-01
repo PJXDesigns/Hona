@@ -11,7 +11,8 @@ export const BRAND = {
   name: 'Hona',
   pronunciation: 'HOH-na',
   tagline: 'Sharpen the athlete.',
-  betaSignupUrl: '#beta',
+  // The beta sign-up form (HONA-364), served at hona.fitness/beta.
+  betaSignupUrl: '/beta.html',
   contactEmail: 'peter@hona.fitness',
   // Hona web app (coach + athlete Program Builder), hosted on Firebase.
   appUrl: 'https://hona-31051.web.app'
