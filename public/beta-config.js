@@ -6,7 +6,11 @@
 // full: true once the TestFlight link's 60 testers are taken. The page then
 //   asks only for an email address, for the next round, and doesn't show
 //   the TestFlight link.
+// storeUrl: the betaSignup Cloud Function, which keeps each sign-up in
+//   Firestore beside Formspree (Formspree's free plan keeps only 30 days).
+//   Set it to '' to post to Formspree alone.
 window.HONA_BETA = {
   testflightUrl: 'https://testflight.apple.com/join/PLACEHOLDER',
-  full: false
+  full: false,
+  storeUrl: 'https://us-central1-hona-31051.cloudfunctions.net/betaSignup'
 }

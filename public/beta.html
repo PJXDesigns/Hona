@@ -229,14 +229,16 @@
   <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
   <script>
   // The beta sign-up (HONA-364). Posts to Formspree, the form provider named
-  // in privacy policy 2.8. Email is the key each sign-up is matched on, against
-  // TestFlight testers and Hona accounts. Change the link or the full flag in
-  // /beta-config.js.
+  // in privacy policy 2.8, and to Hona's own betaSignup function, which keeps
+  // it in Firestore. Either one taking it counts as signed up. Email is the key
+  // each sign-up is matched on, against TestFlight testers and Hona accounts.
+  // Change the link, the full flag or the store URL in /beta-config.js.
   ;(function () {
     var FORM_ENDPOINT = 'https://formspree.io/f/mqejkael'
     var cfg = window.HONA_BETA || {}
     var full = cfg.full === true
     var tf = typeof cfg.testflightUrl === 'string' ? cfg.testflightUrl : ''
+    var STORE_ENDPOINT = typeof cfg.storeUrl === 'string' && /^https:\/\//.test(cfg.storeUrl) ? cfg.storeUrl : ''
     var hasLink = /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+$/.test(tf) && !/PLACEHOLDER/.test(tf)
 
     var form = document.getElementById('beta-form')
@@ -303,20 +305,36 @@
       }
       submit.disabled = true
       submit.textContent = 'Sending'
-      fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
-      }).then(function (res) {
-        if (res.ok) return done(list)
-        return res.json().catch(function () { return null }).then(function (data) {
-          var msg = data && Array.isArray(data.errors) && data.errors.length
-            ? data.errors.map(function (x) { return x.message }).join('. ')
-            : 'Something went wrong. Try again, or email peter@hona.fitness.'
-          fail(msg)
+      var json = JSON.stringify(body)
+      function post(url) {
+        return fetch(url, {
+          method: 'POST',
+          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+          body: json
         })
-      }).catch(function () {
-        fail('Couldn’t reach the server. Check your connection and try again, or email peter@hona.fitness.')
+      }
+      var formspree = post(FORM_ENDPOINT)
+      // The store is a second copy: its answer only matters if Formspree fails.
+      var store = STORE_ENDPOINT
+        ? post(STORE_ENDPOINT).then(function (res) { return res.ok }, function () { return false })
+        : Promise.resolve(false)
+      formspree.then(function (res) {
+        // The page stays put, so the store post finishes on its own.
+        if (res.ok) return done(list)
+        return store.then(function (stored) {
+          if (stored) return done(list)
+          return res.json().catch(function () { return null }).then(function (data) {
+            var msg = data && Array.isArray(data.errors) && data.errors.length
+              ? data.errors.map(function (x) { return x.message }).join('. ')
+              : 'Something went wrong. Try again, or email peter@hona.fitness.'
+            fail(msg)
+          })
+        })
+      }, function () {
+        return store.then(function (stored) {
+          if (stored) return done(list)
+          fail('Couldn’t reach the server. Check your connection and try again, or email peter@hona.fitness.')
+        })
       })
     })
 
