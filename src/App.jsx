@@ -13,7 +13,7 @@ export const BRAND = {
   tagline: 'Sharpen the athlete.',
   // The beta sign-up form (HONA-364), served at hona.fitness/beta.
   betaSignupUrl: '/beta.html',
-  contactEmail: 'peter@hona.fitness',
+  contactEmail: 'support@hona.fitness',
   // Hona web app (coach + athlete Program Builder), hosted on Firebase.
   appUrl: 'https://hona-31051.web.app'
 }

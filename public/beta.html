@@ -326,14 +326,14 @@
           return res.json().catch(function () { return null }).then(function (data) {
             var msg = data && Array.isArray(data.errors) && data.errors.length
               ? data.errors.map(function (x) { return x.message }).join('. ')
-              : 'Something went wrong. Try again, or email peter@hona.fitness.'
+              : 'Something went wrong. Try again, or email support@hona.fitness.'
             fail(msg)
           })
         })
       }, function () {
         return store.then(function (stored) {
           if (stored) return done(list)
-          fail('Couldn’t reach the server. Check your connection and try again, or email peter@hona.fitness.')
+          fail('Couldn’t reach the server. Check your connection and try again, or email support@hona.fitness.')
         })
       })
     })
