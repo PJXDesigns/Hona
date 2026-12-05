@@ -233,12 +233,23 @@
   // it in Firestore. Either one taking it counts as signed up. Email is the key
   // each sign-up is matched on, against TestFlight testers and Hona accounts.
   // Change the link, the full flag or the store URL in /beta-config.js.
+  //
+  // Firestore is the copy the beta is counted from (OPS-11), so the store post
+  // is retried, and the thank-you waits for it: a page closed on the thank-you
+  // can't cut the store post off mid-flight. A cold start takes about 4 s.
+  // If the store still can't take it but Formspree did, the page tells us:
+  // a beta_signup_store_failed analytics event (no personal details) and a
+  // second Formspree post flagged as not in Firestore, to copy in by hand.
   ;(function () {
     var FORM_ENDPOINT = 'https://formspree.io/f/mqejkael'
+    var STORE_WAITS_MS = [0, 1000, 3000] // before each try
+    var STORE_TIMEOUT_MS = 8000 // each try
+    var STORE_GRACE_MS = 15000 // after this, Formspree's yes shows the thank-you
     var cfg = window.HONA_BETA || {}
     var full = cfg.full === true
     var tf = typeof cfg.testflightUrl === 'string' ? cfg.testflightUrl : ''
-    var STORE_ENDPOINT = typeof cfg.storeUrl === 'string' && /^https:\/\//.test(cfg.storeUrl) ? cfg.storeUrl : ''
+    // http only for a local test against the Firebase emulator.
+    var STORE_ENDPOINT = typeof cfg.storeUrl === 'string' && /^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/)/.test(cfg.storeUrl) ? cfg.storeUrl : ''
     var hasLink = /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+$/.test(tf) && !/PLACEHOLDER/.test(tf)
 
     var form = document.getElementById('beta-form')
@@ -306,37 +317,84 @@
       submit.disabled = true
       submit.textContent = 'Sending'
       var json = JSON.stringify(body)
-      function post(url) {
-        return fetch(url, {
-          method: 'POST',
-          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-          body: json
-        })
-      }
-      var formspree = post(FORM_ENDPOINT)
-      // The store is a second copy: its answer only matters if Formspree fails.
-      var store = STORE_ENDPOINT
-        ? post(STORE_ENDPOINT).then(function (res) { return res.ok }, function () { return false })
-        : Promise.resolve(false)
+      // Formspree answers null when it can't be reached.
+      var formspree = post(FORM_ENDPOINT, json, 0).then(function (res) { return res }, function () { return null })
+      var store = saveToStore(json)
+      var shown = false
+      function show(fn) { if (!shown) { shown = true; fn() } }
+
       formspree.then(function (res) {
-        // The page stays put, so the store post finishes on its own.
-        if (res.ok) return done(list)
-        return store.then(function (stored) {
-          if (stored) return done(list)
+        if (res && res.ok) {
+          // Formspree has it. Wait for the store, but not past the grace period.
+          store.then(function () { show(function () { done(list) }) })
+          wait(STORE_GRACE_MS).then(function () { show(function () { done(list) }) })
+          return
+        }
+        return store.then(function (s) {
+          if (s.ok) return show(function () { done(list) })
+          if (!res) return show(function () { fail('Couldn’t reach the server. Check your connection and try again, or email support@hona.fitness.') })
           return res.json().catch(function () { return null }).then(function (data) {
             var msg = data && Array.isArray(data.errors) && data.errors.length
               ? data.errors.map(function (x) { return x.message }).join('. ')
               : 'Something went wrong. Try again, or email support@hona.fitness.'
-            fail(msg)
+            show(function () { fail(msg) })
           })
         })
-      }, function () {
-        return store.then(function (stored) {
-          if (stored) return done(list)
-          fail('Couldn’t reach the server. Check your connection and try again, or email support@hona.fitness.')
-        })
+      })
+
+      // Formspree has it but Firestore doesn't: say so, so it can be copied in.
+      // If both failed, the form shows an error and the person sends it again.
+      Promise.all([formspree, store]).then(function (both) {
+        var res = both[0], s = both[1]
+        if (s.ok || s.reason === 'off' || !(res && res.ok)) return
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'beta_signup_store_failed', { list: list, reason: s.reason, tries: s.tries })
+        }
+        var flagged = JSON.parse(json)
+        flagged._subject = 'Hona beta sign-up NOT in Firestore: copy it in'
+        flagged.firestore = 'not saved (' + s.reason + ', ' + s.tries + ' tries)'
+        post(FORM_ENDPOINT, JSON.stringify(flagged), 0).catch(function () {})
       })
     })
+
+    function post(url, json, timeoutMs) {
+      var ctl = timeoutMs && typeof AbortController === 'function' ? new AbortController() : null
+      var timer = ctl ? setTimeout(function () { ctl.abort() }, timeoutMs) : null
+      return fetch(url, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: json,
+        signal: ctl ? ctl.signal : undefined
+      }).then(function (res) { clearTimeout(timer); return res }, function (e) { clearTimeout(timer); throw e })
+    }
+
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms) }) }
+
+    // Posts to the store, trying again on a network error, a timeout, a 408,
+    // a 429 or a 5xx. Resolves { ok, reason, tries }; reason is a status code
+    // or 'network', 'timeout' or 'off', never anything the person typed.
+    // A re-sent post is safe: the store upserts by email.
+    function saveToStore(json) {
+      if (!STORE_ENDPOINT) return Promise.resolve({ ok: false, reason: 'off', tries: 0 })
+      var tries = 0
+      function next(reason) {
+        if (tries >= STORE_WAITS_MS.length) return { ok: false, reason: reason, tries: tries }
+        return wait(STORE_WAITS_MS[tries++]).then(function () {
+          return post(STORE_ENDPOINT, json, STORE_TIMEOUT_MS)
+        }).then(function (res) {
+          if (res.ok) return { ok: true, reason: '', tries: tries }
+          var code = String(res.status)
+          // 400, 403, 413, 415: the same post would be turned away again.
+          if (res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 429) {
+            return { ok: false, reason: code, tries: tries }
+          }
+          return next(code)
+        }, function (e) {
+          return next(e && e.name === 'AbortError' ? 'timeout' : 'network')
+        })
+      }
+      return next('')
+    }
 
     function fail(msg) {
       error.textContent = msg
