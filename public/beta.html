@@ -126,6 +126,8 @@
     .error { color: #9B2C1F; font-size: 14px; margin: 0; }
     .hp { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
     .thanks h2 { margin-top: 0; }
+    .thanks .steps { margin: 16px 0 0; padding-left: 22px; }
+    .thanks .steps li { margin: 6px 0; }
     [data-invalid] input[type=text], [data-invalid] input[type=email], [data-invalid] .chips span { border-color: #9B2C1F; }
     [data-invalid].agree { color: #9B2C1F; }
   </style>
@@ -213,9 +215,14 @@
     <section id="thanks" class="thanks" hidden tabindex="-1">
       <h2 id="thanks-title">You’re in.</h2>
       <div id="thanks-open">
-        <p>Open this on your iPhone to install Hona from TestFlight:</p>
-        <p><a class="btn" id="tf-link" href="#">Open TestFlight</a></p>
-        <p class="hint">Expect a new build every week or two, with notes on what changed.</p>
+        <p>Your link is on its way to your inbox. You can also use it right now:</p>
+        <p><a class="btn" id="tf-link" href="#">Open the Hona beta in TestFlight</a></p>
+        <ol class="steps">
+          <li>Install TestFlight from the App Store.</li>
+          <li>Tap the link above on your iPhone.</li>
+          <li>Open Hona and build your first running plan.</li>
+        </ol>
+        <p class="hint">No email? Check your spam folder. Expect a new build every week or two, with notes on what changed.</p>
       </div>
       <p id="thanks-mail" hidden>We’ll email your TestFlight link shortly. Expect a new build every week or two, with notes on what changed.</p>
       <p id="thanks-full" hidden>We’ll email you when there’s room in the next round.</p>
