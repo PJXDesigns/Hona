@@ -113,7 +113,7 @@
     <span class="eyebrow">Legal</span>
     <h1>Privacy Policy</h1>
     <!-- HONA-250: Peter sets both dates when he publishes. -->
-    <p class="effective">Last updated December 4, 2026 · Effective December 3, 2026</p>
+    <p class="effective">Last updated December 10, 2026 · Effective December 3, 2026</p>
 
     <p>This Privacy Policy explains how Hona (“Hona,” “we,” “us,” or “our”) collects, uses, stores, and shares information when you use the Hona iOS app, its Apple Watch companion, the optional Hona Garmin Connect IQ data field, the hona.fitness website, and related services (together, the “Service”).</p>
 
@@ -193,6 +193,7 @@
     <h3 id="beta-signup">2.8 Beta signup</h3>
     <p>If you sign up for the beta at hona.fitness/beta, the form collects your name, your email address, the watch you use (Garmin, Apple Watch, COROS, other, or none), your main training focus (road running, marathon, triathlon, or other), your next race and its date if you enter them, and that you agreed to the beta terms and this policy. It is sent to Formspree, our form provider, which passes it on to us, and to Hona’s own server, which stores it in our database (Google Cloud Firestore, Section 4).</p>
     <p>We use it to manage the beta: to send your TestFlight invite and beta build notes, to match your sign-up by email address to your TestFlight tester entry and your Hona account, and to understand which watches and training our testers use. We use it for nothing else, and we don’t sell it or use it for advertising.</p>
+    <p>As soon as your sign-up is saved, Hona’s server automatically emails your TestFlight link from support@hona.fitness. That email is sent through Google Workspace (Gmail), so Google handles your email address and the message to deliver it. If the email fails to send, we log the failure without your email address or any other personal details.</p>
     <p>When the beta is full, the form asks only for your email address and your agreement, and we use that address only to invite you to a later round. To have your sign-up removed, email <a href="mailto:support@hona.fitness">support@hona.fitness</a>.</p>
 
     <h2>3. How we use your information</h2>
@@ -258,7 +259,7 @@
       <li><strong>With your linked coach (or athletes):</strong> If you are an athlete linked to a coach, your shared training, recovery, activity, and message data is visible to that coach. If you are a coach, your athletes can exchange messages with you. Linking is initiated by you.</li>
       <li><strong>Service providers (sub-processors) that process data on our behalf:</strong>
         <ul>
-          <li><strong>Google LLC (Firebase Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Cloud Logging, Firebase Cloud Messaging, Google Analytics):</strong> account, authentication, data hosting, server processing, server logs, notifications, and usage analytics as described in Sections 2.6 and 2.7.</li>
+          <li><strong>Google LLC (Firebase Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Cloud Logging, Firebase Cloud Messaging, Google Analytics, Google Workspace):</strong> account, authentication, data hosting, server processing, server logs, notifications, usage analytics, and beta invite emails as described in Sections 2.6, 2.7, and 2.8.</li>
           <li><strong>Functional Software, Inc. (Sentry):</strong> crash and error reports, as described in Section 2.6.</li>
           <li><strong>Anthropic, PBC (Claude API):</strong> AI insight generation, as described in Section 5.</li>
           <li><strong>Apple (Apple Weather):</strong> weather for the AI coach, as described in Section 5.</li>
@@ -280,6 +281,7 @@
         <tr><td>Google (Google Analytics for Firebase)</td><td>App usage analytics (Section 2.6)</td><td>Screens and app events tied to your Hona account ID, an app instance ID, your plan, your device details, and a rough region; never your name, email, or Apple Health values</td></tr>
         <tr><td>Google (Google Analytics)</td><td>Website analytics (Section 2.7)</td><td>Pages viewed, referrer, device and browser, approximate location, and clicks, on hona.fitness</td></tr>
         <tr><td>Formspree (<a href="https://formspree.io/legal/privacy-policy/">privacy policy</a>)</td><td>The beta signup form at hona.fitness/beta (Section 2.8), so we can manage the beta list and send TestFlight invites</td><td>Your name, email address, watch, main training focus, next race and its date if you enter them, and your agreement to the beta terms and this policy; only your email address and agreement when the beta is full</td></tr>
+        <tr><td>Google (Google Workspace, Gmail)</td><td>Sending your beta invite email from support@hona.fitness (Section 2.8)</td><td>Your email address and the invite email</td></tr>
         <tr><td>Google (Firebase Cloud Messaging) and Apple (push service)</td><td>Notifications you allow (Section 2.4)</td><td>Your device’s push token and the notification</td></tr>
         <tr><td>Sentry</td><td>Crash and error reports (Section 2.6)</td><td>Error details, your device and app version, your Hona account ID, and a trail of recent app steps</td></tr>
         <tr><td>Anthropic</td><td>AI features (Section 5), only with your consent</td><td>What Section 5 lists</td></tr>

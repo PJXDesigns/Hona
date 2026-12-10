@@ -10,7 +10,7 @@
 //   Firestore beside Formspree (Formspree's free plan keeps only 30 days).
 //   Set it to '' to post to Formspree alone.
 window.HONA_BETA = {
-  testflightUrl: 'https://testflight.apple.com/join/PLACEHOLDER',
+  testflightUrl: 'https://testflight.apple.com/join/FTBhV11b',
   full: false,
   storeUrl: 'https://us-central1-hona-31051.cloudfunctions.net/betaSignup'
 }
