@@ -21,8 +21,8 @@ const features = [
   {
     number: '04',
     title: 'Body Metrics',
-    body: 'HRV, resting HR, sleep, respiratory rate from HealthKit (Oura → Apple Health). One tap to generate an AI-written readiness insight.',
-    sub: 'HealthKit · Oura · Anthropic API'
+    body: 'HRV, resting HR, sleep, respiratory rate from HealthKit. One tap to generate an AI-written readiness insight.',
+    sub: 'HealthKit · Anthropic API'
   },
   {
     number: '05',

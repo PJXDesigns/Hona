@@ -144,7 +144,6 @@
       <li><strong>Apple Health (HealthKit):</strong> heart rate variability, resting heart rate, sleep, workouts, and body metrics that you authorize Hona to read. With your permission, Hona also writes the nutrition you log in Hona to Apple Health, and the Apple Watch app writes the workouts you record with it. Some of what Hona reads stays on your iPhone and is never uploaded: blood glucose (used for Fuel Lab), body fat, and lean mass.</li>
       <li><strong>Connected wearables and services that you choose to link</strong> via their own secure sign-in:
         <ul>
-          <li><strong>Oura:</strong> sleep, heart-rate variability, heart rate, and readiness data.</li>
           <li><strong>Whoop:</strong> recovery, daily cycle, and sleep data.</li>
           <li><strong>Wahoo:</strong> your workouts recorded on Wahoo devices, including type, duration, distance, and sensor data such as heart rate and power. Hona keeps each workout’s FIT file whole, as Wahoo sends it, which includes its GPS track.</li>
           <li><strong>Garmin:</strong> If you connect your Garmin account, Hona receives your runs and other activities from Garmin Connect, with your permission: type, start time, duration, distance, pace, heart rate, cadence, power, elevation, and the GPS track. If you allow health sharing in Garmin Connect, Hona also receives your sleep and sleep score, breathing rate, heart rate variability, resting heart rate, and any Health Snapshots you record. If you use the Hona data field on a Garmin watch, the watch also sends each run to Hona directly, without GPS. You choose what to share on Garmin’s own permission screen, and you can change that in Garmin Connect at any time.</li>
@@ -217,7 +216,7 @@
 
     <h2>4. Where your data is stored and how it is protected</h2>
     <ul>
-      <li><strong>On your device:</strong> Oura and Whoop access tokens and your personal encryption key are stored in the iOS <strong>Keychain</strong>. Some activity data is cached locally for performance, and FIT files you open in Hona are kept on your iPhone.</li>
+      <li><strong>On your device:</strong> Whoop access tokens and your personal encryption key are stored in the iOS <strong>Keychain</strong>. Some activity data is cached locally for performance, and FIT files you open in Hona are kept on your iPhone.</li>
       <li><strong>In the cloud:</strong> Account data and your training and recovery data are stored in <strong>Google Firebase</strong> (Cloud Firestore, and Cloud Storage for run files). Most health, activity, and message fields are <strong>encrypted on your device using AES-256-GCM before they are uploaded</strong>, using a key held in your device Keychain. A copy of that key is stored in your account record. It is used so that a coach you have explicitly linked to can decrypt the data you share with them, and so that Hona’s server can read your coach memory and the daily training summary the app prepares for the AI coach (see Section 5).</li>
       <li><strong>Stored without Hona’s own encryption:</strong> your date of birth, sex, height, weigh-ins, and goals; your profile photo, shoes, and interests; conversations you choose to share (Section 5); run files from Garmin Connect and Wahoo, including their GPS tracks; and the title of each conversation in the older coach chat, which is its first 48 characters. If your encryption key isn’t available on your iPhone when Hona saves a run, a message, or in-run fuel, those fields are saved without it rather than lost. Like everything Hona stores, these are protected by Google’s encryption at rest and by the access controls below.</li>
       <li><strong>Garmin and Wahoo tokens</strong> are held on Hona’s server, where only the server can read them, so it can receive your activities from those services.</li>
@@ -271,7 +270,7 @@
         </ul>
       </li>
       <li><strong>Apple:</strong> the App Store handles subscription payments (Section 2.5), and Apple’s push service delivers notifications you allow (Section 2.4).</li>
-      <li><strong>Data sources you authorize:</strong> Oura, Whoop, and Wahoo. When you connect these, you are subject to their own privacy policies, and you can disconnect them at any time in Hona.</li>
+      <li><strong>Data sources you authorize:</strong> Whoop and Wahoo. When you connect these, you are subject to their own privacy policies, and you can disconnect them at any time in Hona.</li>
       <li><strong>Garmin:</strong> When you connect Garmin, Hona receives data from Garmin Connect as described in Section 2.2, and, when you ask, sends your planned runs to Garmin Connect. Data stored in Garmin Connect is covered by Garmin’s own privacy policy. We do not sell data from Garmin or share it with advertisers or data brokers.</li>
       <li><strong>Race search:</strong> when you search for a race, your search words and filters go to Hona’s server, which asks <strong>RunSignup</strong> for matching races. Hona doesn’t send RunSignup your name, account ID, or IP address. Hona’s server keeps recent searches in memory for up to 6 hours to answer faster, without linking them to you.</li>
       <li><strong>Food databases:</strong> when you search for or scan a food, the search term or barcode is sent from your iPhone to the <strong>USDA FoodData Central</strong> and <strong>Open Food Facts</strong> services. These requests contain food queries, not your personal or health data.</li>
@@ -293,7 +292,7 @@
         <tr><td>Apple (Apple Weather, geocoding)</td><td>Weather for the AI coach (Section 5), only while it is on</td><td>Areas rounded to about 1 km and run times, and the city or ZIP you type for your home area, with no personal data</td></tr>
         <tr><td>Apple (App Store)</td><td>Subscriptions (Section 2.5)</td><td>Apple handles your purchase; Hona sends Apple nothing about you</td></tr>
         <tr><td>Garmin</td><td>Connected source, and receiving your planned runs</td><td>Your planned runs and your time zone, when you send them</td></tr>
-        <tr><td>Oura, Whoop, Wahoo</td><td>Connected sources you choose</td><td>Only the sign-in needed to read your data</td></tr>
+        <tr><td>Whoop, Wahoo</td><td>Connected sources you choose</td><td>Only the sign-in needed to read your data</td></tr>
         <tr><td>Apple (HealthKit)</td><td>Reading and writing Health data on your iPhone</td><td>Nothing from Hona; Health data is read on your iPhone</td></tr>
         <tr><td>RunSignup</td><td>Race search</td><td>Your search words and filters, with no personal data</td></tr>
         <tr><td>USDA FoodData Central, Open Food Facts</td><td>Food search</td><td>Your search words or barcode, with no personal data</td></tr>
@@ -328,7 +327,7 @@
       <li><strong>Beta signups:</strong> your sign-up (Section 2.8) is kept apart from your account, so deleting your account doesn’t remove it. We keep it until the beta ends, and you can have it removed sooner by emailing <a href="mailto:support@hona.fitness">support@hona.fitness</a>.</li>
       <li><strong>Legal records:</strong> we may keep a minimal set of records, such as security records or documents we must keep for tax or legal reasons, for as long as the law requires. They are stored apart from your account data and are not used to personalize the Service.</li>
     </ul>
-    <p><strong>Disconnecting a service:</strong> disconnecting Oura, Whoop, or Wahoo in Hona removes its access tokens straight away. You can disconnect Garmin in Profile, Connections, or by removing Hona in Garmin Connect. Either way Hona stops receiving new data from that service, and the tokens Hona holds for it are deleted. Data Hona already received stays in your account until you delete it or your account.</p>
+    <p><strong>Disconnecting a service:</strong> disconnecting Whoop or Wahoo in Hona removes its access tokens straight away. You can disconnect Garmin in Profile, Connections, or by removing Hona in Garmin Connect. Either way Hona stops receiving new data from that service, and the tokens Hona holds for it are deleted. Data Hona already received stays in your account until you delete it or your account.</p>
 
     <h2>9. Your privacy rights</h2>
     <p>Depending on where you live, you may have rights to access, correct, delete, or export your personal data, to object to or restrict certain processing, and to withdraw consent. This includes rights under the EU/UK GDPR and the California Consumer Privacy Act (CCPA/CPRA). To exercise any of these rights, contact <a href="mailto:support@hona.fitness">support@hona.fitness</a>. We will not discriminate against you for exercising them.</p>

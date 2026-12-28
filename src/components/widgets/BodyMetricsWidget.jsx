@@ -38,7 +38,7 @@ export default function BodyMetricsWidget() {
           <HeartPulse size={18} className="text-metrics-mid" />
           <h3 className="font-display font-bold text-lg text-sand-900">Body Metrics</h3>
         </div>
-        <div className="text-xs muted">HealthKit · Oura</div>
+        <div className="text-xs muted">HealthKit</div>
       </header>
 
       <div className="grid grid-cols-2 gap-2">
