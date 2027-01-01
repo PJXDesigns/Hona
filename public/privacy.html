@@ -200,6 +200,10 @@
     <h3 id="injury-history">2.9 Injury history (optional)</h3>
     <p>During setup Hona may ask whether you’ve had running injuries. Answering is optional. If you answer, Hona keeps your answer on your account, with your consent, and uses it only to adjust how your plan builds (for example, smaller weekly steps or a soreness check-in more often) and how carefully the Coach words its advice. Hona never sends your answer to crash reporting (Sentry), analytics, advertisers or other third parties, and the Coach sees only the plan setting, not your answer. You can change or delete your answer in Profile at any time. Hona isn’t medical advice.</p>
 
+    <h3 id="feedback">2.10 Feedback and help requests</h3>
+    <p>When you send a note from <strong>Share feedback or an idea</strong> or <strong>Help and support</strong> in Profile, Hona’s server emails it to us at support@hona.fitness. The email contains what you wrote, the type and part of Hona you picked, your answer to the quick question if you gave one, the reply address shown on the form (your account’s email unless you change or remove it), your Hona account ID, your app version, your iOS version, and your iPhone model. The app adds no health or training data, so include only what you want us to read.</p>
+    <p>We use it to answer you, fix problems, and decide what to improve. The email is sent and kept in Google Workspace (Gmail). Hona’s database doesn’t keep your note, only how many notes you sent that day and a code for each recent one, so the same note isn’t sent twice. Your note isn’t sent to the AI features in Section 5. A note you haven’t sent yet stays on your iPhone until you send it, clear it, or sign out.</p>
+
     <h2>3. How we use your information</h2>
     <p>We use the information above to:</p>
     <ul>
@@ -263,7 +267,7 @@
       <li><strong>With your linked coach (or athletes):</strong> If you are an athlete linked to a coach, your shared training, recovery, activity, and message data is visible to that coach. If you are a coach, your athletes can exchange messages with you. Linking is initiated by you.</li>
       <li><strong>Service providers (sub-processors) that process data on our behalf:</strong>
         <ul>
-          <li><strong>Google LLC (Firebase Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Cloud Logging, Firebase Cloud Messaging, Google Analytics, Google Workspace):</strong> account, authentication, data hosting, server processing, server logs, notifications, usage analytics, and beta invite emails as described in Sections 2.6, 2.7, and 2.8.</li>
+          <li><strong>Google LLC (Firebase Authentication, Cloud Firestore, Cloud Storage, Cloud Functions, Cloud Logging, Firebase Cloud Messaging, Google Analytics, Google Workspace):</strong> account, authentication, data hosting, server processing, server logs, notifications, usage analytics, beta invite emails, and the feedback you send us, as described in Sections 2.6, 2.7, 2.8, and 2.10.</li>
           <li><strong>Functional Software, Inc. (Sentry):</strong> crash and error reports, as described in Section 2.6.</li>
           <li><strong>Anthropic, PBC (Claude API):</strong> AI insight generation, as described in Section 5.</li>
           <li><strong>Apple (Apple Weather):</strong> weather for the AI coach, as described in Section 5.</li>
@@ -287,6 +291,7 @@
         <tr><td>Google (Google Analytics)</td><td>Website analytics (Section 2.7)</td><td>Pages viewed, referrer, device and browser, approximate location, and clicks, on hona.fitness</td></tr>
         <tr><td>Formspree (<a href="https://formspree.io/legal/privacy-policy/">privacy policy</a>)</td><td>The beta signup form at hona.fitness/beta (Section 2.8), so we can manage the beta list and send TestFlight invites</td><td>Your name, email address, watch, main training focus, next race and its date if you enter them, and your agreement to the beta terms and this policy; only your email address and agreement when the beta is full</td></tr>
         <tr><td>Google (Google Workspace, Gmail)</td><td>Sending your beta invite email from support@hona.fitness (Section 2.8)</td><td>Your email address and the invite email</td></tr>
+        <tr><td>Google (Google Workspace, Gmail)</td><td>Delivering and keeping the feedback and help requests you send (Section 2.10)</td><td>Your note and your choices on the form, your reply address if you leave one, your Hona account ID, and your app version, iOS version, and iPhone model</td></tr>
         <tr><td>Google (Firebase Cloud Messaging) and Apple (push service)</td><td>Notifications you allow (Section 2.4)</td><td>Your device’s push token and the notification</td></tr>
         <tr><td>Sentry</td><td>Crash and error reports (Section 2.6)</td><td>Error details, your device and app version, your Hona account ID, and a trail of recent app steps</td></tr>
         <tr><td>Anthropic</td><td>AI features (Section 5), only with your consent</td><td>What Section 5 lists</td></tr>
@@ -326,6 +331,7 @@
       <li><strong>Short-term copies:</strong> Hona keeps no backups of your data. Deleted database records may remain in Google’s short-term version history for up to about <strong>an hour</strong>, and deleted files for up to <strong>7 days</strong>, before they’re gone for good.</li>
       <li><strong>Logs and reports:</strong> server logs (Section 2.6) are deleted automatically after 30 days. Error reports stay in Sentry until Sentry’s retention period ends. Google Analytics keeps app and website data for the retention period set in Google Analytics.</li>
       <li><strong>Beta signups:</strong> your sign-up (Section 2.8) is kept apart from your account, so deleting your account doesn’t remove it. We keep it until the beta ends, and you can have it removed sooner by emailing <a href="mailto:support@hona.fitness">support@hona.fitness</a>.</li>
+      <li><strong>Feedback and help requests:</strong> notes you send us (Section 2.10) are kept in our support inbox, apart from your account, so deleting your account doesn’t remove them. You can have them removed by emailing <a href="mailto:support@hona.fitness">support@hona.fitness</a>.</li>
       <li><strong>Legal records:</strong> we may keep a minimal set of records, such as security records or documents we must keep for tax or legal reasons, for as long as the law requires. They are stored apart from your account data and are not used to personalize the Service.</li>
     </ul>
     <p><strong>Disconnecting a service:</strong> disconnecting Oura, Whoop, or Wahoo in Hona removes its access tokens straight away. You can disconnect Garmin in Profile, Connections, or by removing Hona in Garmin Connect. Either way Hona stops receiving new data from that service, and the tokens Hona holds for it are deleted. Data Hona already received stays in your account until you delete it or your account.</p>
