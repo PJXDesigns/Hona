@@ -22,13 +22,13 @@ export default function Hero({ brand }) {
         <div className="grid md:grid-cols-[1.1fr_0.9fr] gap-14 items-center">
 
           <div>
-            <div className="label">Training intelligence for athletes</div>
+            <div className="label">{brand.tagline}</div>
             <h1 className="mt-6 font-display font-semibold text-ink text-[42px] sm:text-[56px] lg:text-[72px] leading-[1.02] tracking-[-0.035em] max-w-[13ch]">
               You train a lot. Hona hands back one clear day.
             </h1>
             <p className="mt-7 body max-w-[34rem]">
-              Recovery, training load, fueling, and your coach&rsquo;s plan, read together every
-              morning. You get one score, the session that fits it, and what to eat around it.
+              Hona brings an endurance athlete&rsquo;s training, fueling and recovery together in
+              one place, so every day points toward race day.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-7">
